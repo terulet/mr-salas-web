@@ -9,7 +9,7 @@ from pathlib import Path
 from urllib.parse import urlencode
 from xml.etree import ElementTree
 
-from contenido import SERVICES
+from contenido import INTEGRAL_WORK, SERVICES
 
 ROOT = Path(__file__).resolve().parent.parent
 DOMAIN = "https://mrsalas.es/"
@@ -145,6 +145,28 @@ def fragment(pattern, homepage):
     return matches[0]
 
 
+def integral_work(language, file, whatsapp):
+    case = INTEGRAL_WORK[language]
+    thumb = relative("images/obras-reales/09-mini.webp", file)
+    original = relative("images/obras-reales/09.webp", file)
+    return f"""
+  <section class="service-work" id="obra-real" aria-labelledby="obra-real-titulo">
+    <div class="service-work__copy">
+      <p class="service-work__label">{escape(LABELS[language].works)}</p>
+      <h2 id="obra-real-titulo">{escape(case.title)}</h2>
+      <p>{escape(case.result)}</p>
+      <p>{escape(case.approach)}</p>
+      <a class="action action--main" href="{escape(whatsapp)}">{escape(case.cta)} <span aria-hidden="true">↗</span></a>
+    </div>
+    <figure>
+      <a href="{original}">
+        <img src="{thumb}" srcset="{thumb} 700w, {original} 1600w" sizes="(max-width: 44rem) 90vw, 50vw" width="1600" height="1200" alt="{escape(case.image_alt)}" loading="lazy" decoding="async">
+      </a>
+      <figcaption>{escape(case.caption)}</figcaption>
+    </figure>
+  </section>"""
+
+
 def service_page(language, key, homepage):
     copy = SERVICES[language][key]
     text = LABELS[language]
@@ -163,6 +185,7 @@ def service_page(language, key, homepage):
     service_name = copy.nav if language == "de" else copy.nav[0].lower() + copy.nav[1:]
     message = text.message.format(service=service_name)
     whatsapp = f"https://wa.me/{phone}?{urlencode({'text': message})}"
+    work = integral_work(language, file, whatsapp) if key == "integral" else ""
     locale_options = []
     for lang, name in LANGUAGES.items():
         switch = relative(service_file(lang, key), file)
@@ -254,7 +277,7 @@ def service_page(language, key, homepage):
         <p>{escape(copy.answer)}</p>
       </details>
     </div>
-  </section>
+  </section>{work}
   <div class="service-page__area">
     <p>{text.areas}</p>
     <div class="service-page__actions">

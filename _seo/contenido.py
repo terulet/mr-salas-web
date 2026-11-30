@@ -419,3 +419,65 @@ SERVICES = {
         ),
     },
 }
+
+
+@dataclass(frozen=True)
+class CompletedWork:
+    title: str
+    result: str
+    approach: str
+    image_alt: str
+    caption: str
+    cta: str
+
+
+INTEGRAL_WORK = {
+    "es": CompletedWork(
+        title="Un salón alrededor de la chimenea",
+        result="La chimenea ocupa el centro de este salón. Las vigas vistas y el pavimento claro acompañan el acabado de la estancia.",
+        approach="Si quieres renovar un salón parecido, en la primera visita Manolo revisa contigo qué merece la pena conservar y cómo encajar los nuevos acabados.",
+        image_alt="Detalle del salón terminado con chimenea blanca y vigas de madera vistas",
+        caption="Detalle de la chimenea y las vigas del salón terminado.",
+        cta="Cuéntame qué quieres reformar",
+    ),
+    "ca": CompletedWork(
+        title="Una sala d’estar al voltant de la llar de foc",
+        result="La llar de foc ocupa el centre d’aquesta sala d’estar. Les bigues vistes i el paviment clar acompanyen els acabats de l’estança.",
+        approach="Si vols reformar una sala semblant, a la primera visita en Manolo revisa amb tu què val la pena conservar i com encaixar-hi els nous acabats.",
+        image_alt="Detall de la sala acabada amb llar de foc blanca i bigues de fusta vistes",
+        caption="Detall de la llar de foc i les bigues de la sala acabada.",
+        cta="Explica’m què vols reformar",
+    ),
+    "fr": CompletedWork(
+        title="Un salon organisé autour de la cheminée",
+        result="La cheminée est au centre de ce salon. Les poutres apparentes et le sol clair complètent les finitions de la pièce.",
+        approach="Vous souhaitez rénover un salon similaire ? Lors de la première visite, Manolo voit avec vous ce qui mérite d’être conservé et comment intégrer les nouvelles finitions.",
+        image_alt="Détail du salon terminé avec une cheminée blanche et des poutres en bois apparentes",
+        caption="Détail de la cheminée et des poutres du salon terminé.",
+        cta="Parlez-moi de votre rénovation",
+    ),
+    "en": CompletedWork(
+        title="A living room centred on the fireplace",
+        result="The fireplace is the focal point of this living room. Exposed beams and a light floor complement the room’s finishes.",
+        approach="If you are renovating a similar room, Manolo can help you decide what to keep and how to fit in the new finishes during the first visit.",
+        image_alt="Detail of the finished living room with a white fireplace and exposed timber beams",
+        caption="A closer look at the fireplace and beams in the finished living room.",
+        cta="Tell me what you want to renovate",
+    ),
+    "de": CompletedWork(
+        title="Ein Wohnzimmer mit Kamin im Mittelpunkt",
+        result="Der Kamin steht im Mittelpunkt dieses Wohnzimmers. Sichtbare Holzbalken und ein heller Boden ergänzen die Gestaltung des Raums.",
+        approach="Sie möchten einen ähnlichen Raum renovieren? Beim ersten Besuch bespricht Manolo mit Ihnen, was bleiben kann und wie sich neue Oberflächen einfügen.",
+        image_alt="Detail des fertigen Wohnzimmers mit weißem Kamin und sichtbaren Holzbalken",
+        caption="Kamin und Holzbalken im fertiggestellten Wohnzimmer.",
+        cta="Erzählen Sie mir von Ihrem Vorhaben",
+    ),
+    "nl": CompletedWork(
+        title="Een woonkamer met de haard als middelpunt",
+        result="De haard staat centraal in deze woonkamer. Zichtbare houten balken en een lichte vloer maken de ruimte af.",
+        approach="Wil je een vergelijkbare woonkamer renoveren? Tijdens het eerste bezoek bekijkt Manolo samen met jou wat kan blijven en hoe je de nieuwe afwerking laat aansluiten.",
+        image_alt="Detail van de afgewerkte woonkamer met een witte haard en zichtbare houten balken",
+        caption="Detail van de haard en de balken in de afgewerkte woonkamer.",
+        cta="Vertel me wat je wilt renoveren",
+    ),
+}
