@@ -484,6 +484,58 @@ INTEGRAL_WORK = {
 
 
 @dataclass(frozen=True)
+class ProjectStory:
+    file: str
+    link: str
+    photo: str
+    details: str
+    fireplace: str
+    beams: str
+    cta: str
+    message: str
+
+
+FIREPLACE_PROJECT = {
+    "es": ProjectStory(
+        "proyectos/salon-con-chimenea.html", "Ver la obra", "Ampliar foto",
+        "Detalles del salón", "Chimenea blanca con huecos para la leña",
+        "Vigas de madera vistas sobre el salón", "Quiero hacer algo parecido",
+        "Hola, Manolo. He visto el salón de la chimenea en tu web y quiero hacer algo parecido. Mi vivienda está en ",
+    ),
+    "ca": ProjectStory(
+        "ca/projectes/sala-amb-llar-de-foc.html", "Veure l’obra", "Amplia la foto",
+        "Detalls de la sala", "Llar de foc blanca amb espais per a la llenya",
+        "Bigues de fusta vistes a la sala", "Vull fer una cosa semblant",
+        "Hola, Manolo. He vist la sala amb llar de foc al teu web i voldria fer una cosa semblant. El meu habitatge és a ",
+    ),
+    "fr": ProjectStory(
+        "fr/realisations/salon-avec-cheminee.html", "Voir la réalisation", "Agrandir la photo",
+        "Détails du salon", "Cheminée blanche avec niches à bûches",
+        "Poutres en bois apparentes au plafond", "J’aimerais un projet similaire",
+        "Bonjour Manolo. J’ai vu le salon avec cheminée sur votre site et j’aimerais réaliser un projet similaire. Mon logement se trouve à ",
+    ),
+    "en": ProjectStory(
+        "en/projects/living-room-with-fireplace.html", "View project", "Enlarge photo",
+        "Living room details", "White fireplace with alcoves for logs",
+        "Exposed timber beams above the living room", "I’d like something similar",
+        "Hi Manolo. I saw the living room with the fireplace on your website and I’d like something similar. My property is in ",
+    ),
+    "de": ProjectStory(
+        "de/projekte/wohnzimmer-mit-kamin.html", "Projekt ansehen", "Foto vergrößern",
+        "Details des Wohnzimmers", "Weißer Kamin mit Nischen für Brennholz",
+        "Sichtbare Holzbalken an der Decke", "Ich plane etwas Ähnliches",
+        "Hallo Manolo, ich habe das Wohnzimmer mit Kamin auf Ihrer Website gesehen und plane etwas Ähnliches. Meine Immobilie befindet sich in ",
+    ),
+    "nl": ProjectStory(
+        "nl/projecten/woonkamer-met-haard.html", "Bekijk het project", "Foto vergroten",
+        "Details van de woonkamer", "Witte haard met nissen voor haardhout",
+        "Zichtbare houten balken aan het plafond", "Ik wil iets soortgelijks",
+        "Hallo Manolo, ik zag de woonkamer met de haard op je website en wil graag iets soortgelijks. Mijn woning staat in ",
+    ),
+}
+
+
+@dataclass(frozen=True)
 class SecondHomeGuide:
     title: str
     intro: str

@@ -9,7 +9,7 @@ from pathlib import Path
 from urllib.parse import urlencode
 from xml.etree import ElementTree
 
-from contenido import INTEGRAL_WORK, SECOND_HOME_GUIDES, SERVICES
+from contenido import FIREPLACE_PROJECT, INTEGRAL_WORK, SECOND_HOME_GUIDES, SERVICES
 
 ROOT = Path(__file__).resolve().parent.parent
 DOMAIN = "https://mrsalas.es/"
@@ -30,6 +30,9 @@ PHOTOS = {
 }
 BEGIN = "<!-- Inicio de enlaces a servicios -->"
 END = "<!-- Fin de enlaces a servicios -->"
+PROJECT_FILES = {lang: story.file for lang, story in FIREPLACE_PROJECT.items()}
+FIREPLACE_PHOTO = "images/obras-reales/09.webp"
+FIREPLACE_THUMB = "images/obras-reales/09-mini.webp"
 
 
 @dataclass(frozen=True)
@@ -122,12 +125,12 @@ def relative(target, source):
     return posixpath.relpath(target, posixpath.dirname(source) or ".")
 
 
-def alternates(key):
+def alternates(pages):
     links = [
-        f'<link rel="alternate" hreflang="{lang}" href="{DOMAIN}{service_file(lang, key)}">'
-        for lang in LANGUAGES
+        f'<link rel="alternate" hreflang="{lang}" href="{DOMAIN}{file}">'
+        for lang, file in pages.items()
     ]
-    links.append(f'<link rel="alternate" hreflang="x-default" href="{DOMAIN}{service_file("es", key)}">')
+    links.append(f'<link rel="alternate" hreflang="x-default" href="{DOMAIN}{pages["es"]}">')
     return "\n".join(links)
 
 
@@ -149,8 +152,10 @@ def fragment(pattern, homepage):
 
 def integral_work(language, file, whatsapp):
     case = INTEGRAL_WORK[language]
-    thumb = relative("images/obras-reales/09-mini.webp", file)
-    original = relative("images/obras-reales/09.webp", file)
+    story = FIREPLACE_PROJECT[language]
+    thumb = relative(FIREPLACE_THUMB, file)
+    original = relative(FIREPLACE_PHOTO, file)
+    project = relative(story.file, file)
     return f"""
   <section class="service-work" id="obra-real" aria-labelledby="obra-real-titulo">
     <div class="service-work__copy">
@@ -158,7 +163,10 @@ def integral_work(language, file, whatsapp):
       <h2 id="obra-real-titulo">{escape(case.title)}</h2>
       <p>{escape(case.result)}</p>
       <p>{escape(case.approach)}</p>
-      <a class="action action--main" href="{escape(whatsapp)}">{escape(case.cta)} <span aria-hidden="true">↗</span></a>
+      <div class="service-work__actions">
+        <a class="action action--main" href="{project}">{escape(story.link)} <span aria-hidden="true">↗</span></a>
+        <a class="project-link" href="{escape(whatsapp)}">{escape(case.cta)}</a>
+      </div>
     </div>
     <figure>
       <a href="{original}">
@@ -187,67 +195,41 @@ def second_home_section(language, phone):
   </section>"""
 
 
-def service_page(language, key, homepage):
-    copy = SERVICES[language][key]
+def page_frame(language, homepage, pages, home, *, heading, description, photo, image_alt, schema, content):
     text = LABELS[language]
-    file = service_file(language, key)
+    file = pages[language]
     url = DOMAIN + file
-    home = relative(home_file(language), file)
-    title = f"{copy.heading} | M.R. Salas"
-    photo_id, width, height = PHOTOS[key]
-    photo = f"images/obras-reales/{photo_id}-mini.webp"
+    title = f"{heading} | M.R. Salas"
     brand = fragment(r'<a href="#inicio" class="brand".*?</a>', homepage)
     brand = brand.replace('href="#inicio"', f'href="{home}"', 1)
     footer = fragment(r'<footer class="footer">.*?</footer>', homepage)
     footer = re.sub(r'href="([^"/#:]+\.html)"', lambda m: f'href="{relative(m[1], file)}"', footer)
     favicon = fragment(r'<link rel="icon" [^\n]+', homepage)
-    phone = fragment(r'href="tel:\+(\d+)" class="brief__call"', homepage)
-    service_name = copy.nav if language == "de" else copy.nav[0].lower() + copy.nav[1:]
-    message = text.message.format(service=service_name)
-    whatsapp = f"https://wa.me/{phone}?{urlencode({'text': message})}"
-    work = integral_work(language, file, whatsapp) if key == "integral" else ""
-    second_home = second_home_section(language, phone) if key == "integral" else ""
     locale_options = []
     for lang, name in LANGUAGES.items():
-        switch = relative(service_file(lang, key), file)
+        switch = relative(pages[lang], file)
         current = ' aria-current="page"' if lang == language else ""
         locale_options.append(f'          <li><a href="{switch}" lang="{lang}" hreflang="{lang}"{current}>{name}</a></li>')
     options = "\n".join(locale_options)
-    scope = "\n".join(f"        <li>{escape(point)}</li>" for point in copy.points)
-    schema = json.dumps({
-        "@context": "https://schema.org",
-        "@type": "Service",
-        "name": copy.heading,
-        "description": copy.summary,
-        "url": url,
-        "image": DOMAIN + photo,
-        "areaServed": {"@type": "AdministrativeArea", "name": "Provincia de Girona"},
-        "provider": {
-            "@type": "HomeAndConstructionBusiness",
-            "@id": BUSINESS_ID,
-            "name": BUSINESS_NAME,
-            "url": DOMAIN,
-            "telephone": f"+{phone}",
-        },
-    }, ensure_ascii=False, indent=2).replace("<", "\\u003c")
+    structured_data = json.dumps(schema, ensure_ascii=False, indent=2).replace("<", "\\u003c")
     return f"""<!doctype html>
 <html lang="{language}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(title)}</title>
-<meta name="description" content="{escape(copy.summary)}">
+<meta name="description" content="{escape(description)}">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#182b3e">
 <link rel="canonical" href="{url}">
-{alternates(key)}
+{alternates(pages)}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{escape(BUSINESS_NAME)}">
 <meta property="og:title" content="{escape(title)}">
-<meta property="og:description" content="{escape(copy.summary)}">
+<meta property="og:description" content="{escape(description)}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{DOMAIN}{photo}">
-<meta property="og:image:alt" content="{escape(copy.image_alt)}">
+<meta property="og:image:alt" content="{escape(image_alt)}">
 <meta name="twitter:card" content="summary_large_image">
 {favicon}
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -257,7 +239,7 @@ def service_page(language, key, homepage):
 <link rel="stylesheet" href="{relative('idiomas.css', file)}">
 <link rel="stylesheet" href="{relative('servicios-seo.css', file)}">
 <script type="application/ld+json">
-{schema}
+{structured_data}
 </script>
 </head>
 <body class="service-page">
@@ -277,7 +259,46 @@ def service_page(language, key, homepage):
   </div>
 </header>
 <main id="contenido" class="container">
-  <a class="service-page__back" href="{home}#tipos-de-reforma"><span aria-hidden="true">←</span> {text.home}</a>
+{content}
+</main>
+{footer}
+</body>
+</html>
+"""
+
+
+def service_page(language, key, homepage):
+    copy = SERVICES[language][key]
+    text = LABELS[language]
+    pages = {lang: service_file(lang, key) for lang in LANGUAGES}
+    file = pages[language]
+    home = relative(home_file(language), file)
+    photo_id, width, height = PHOTOS[key]
+    photo = f"images/obras-reales/{photo_id}-mini.webp"
+    phone = fragment(r'href="tel:\+(\d+)" class="brief__call"', homepage)
+    service_name = copy.nav if language == "de" else copy.nav[0].lower() + copy.nav[1:]
+    message = text.message.format(service=service_name)
+    whatsapp = f"https://wa.me/{phone}?{urlencode({'text': message})}"
+    work = integral_work(language, file, whatsapp) if key == "integral" else ""
+    second_home = second_home_section(language, phone) if key == "integral" else ""
+    scope = "\n".join(f"        <li>{escape(point)}</li>" for point in copy.points)
+    schema = {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "name": copy.heading,
+        "description": copy.summary,
+        "url": DOMAIN + file,
+        "image": DOMAIN + photo,
+        "areaServed": {"@type": "AdministrativeArea", "name": "Provincia de Girona"},
+        "provider": {
+            "@type": "HomeAndConstructionBusiness",
+            "@id": BUSINESS_ID,
+            "name": BUSINESS_NAME,
+            "url": DOMAIN,
+            "telephone": f"+{phone}",
+        },
+    }
+    content = f"""  <a class="service-page__back" href="{home}#tipos-de-reforma"><span aria-hidden="true">←</span> {text.home}</a>
   <section class="service-page__hero" aria-labelledby="servicio">
     <div class="service-page__lead">
       <h1 id="servicio">{escape(copy.heading)}</h1>
@@ -313,12 +334,76 @@ def service_page(language, key, homepage):
     <ul>
 {service_links(language, file, current=key)}
     </ul>
-  </nav>
-</main>
-{footer}
-</body>
-</html>
-"""
+  </nav>"""
+    return page_frame(
+        language, homepage, pages, home, heading=copy.heading, description=copy.summary,
+        photo=photo, image_alt=copy.image_alt, schema=schema, content=content,
+    )
+
+
+def project_page(language, homepage):
+    text = LABELS[language]
+    case = INTEGRAL_WORK[language]
+    story = FIREPLACE_PROJECT[language]
+    home = "../" if language == "es" else relative(home_file(language), story.file)
+    service = relative(service_file(language, "integral"), story.file)
+    original = relative(FIREPLACE_PHOTO, story.file)
+    thumb = relative(FIREPLACE_THUMB, story.file)
+    phone = fragment(r'href="tel:\+(\d+)" class="brief__call"', homepage)
+    whatsapp = f"https://wa.me/{phone}?{urlencode({'text': story.message})}"
+    schema = {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": case.title,
+        "description": case.result,
+        "url": DOMAIN + story.file,
+        "inLanguage": language,
+        "primaryImageOfPage": {"@type": "ImageObject", "contentUrl": DOMAIN + FIREPLACE_PHOTO},
+        "publisher": {"@id": BUSINESS_ID, "name": BUSINESS_NAME},
+    }
+    content = f"""  <a class="service-page__back" href="{home}#obras-reales"><span aria-hidden="true">←</span> {escape(text.works)}</a>
+  <article class="project-story" aria-labelledby="proyecto">
+    <header class="project-story__intro">
+      <h1 id="proyecto">{escape(case.title)}</h1>
+      <p>{escape(case.result)}</p>
+    </header>
+    <figure class="project-story__photo">
+      <img src="{thumb}" srcset="{thumb} 700w, {original} 1600w" sizes="(max-width: 44rem) 94vw, (max-width: 78rem) 58vw, 46rem" width="1600" height="1200" alt="{escape(case.image_alt)}" fetchpriority="high" decoding="async">
+      <figcaption><a class="project-link" href="{original}">{escape(story.photo)} <span aria-hidden="true">↗</span></a></figcaption>
+    </figure>
+    <section class="project-story__details" aria-labelledby="detalles">
+      <h2 id="detalles">{escape(story.details)}</h2>
+      <div class="project-story__views">
+        <figure>
+          <div class="project-story__crop project-story__crop--fireplace">
+            <img src="{original}" alt="" width="1600" height="1200" loading="lazy" decoding="async">
+          </div>
+          <figcaption>{escape(story.fireplace)}</figcaption>
+        </figure>
+        <figure>
+          <div class="project-story__crop project-story__crop--beams">
+            <img src="{original}" alt="" width="1600" height="1200" loading="lazy" decoding="async">
+          </div>
+          <figcaption>{escape(story.beams)}</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="service-page__area project-story__contact" aria-labelledby="consulta">
+      <div>
+        <h2 id="consulta">{escape(story.cta)}</h2>
+        <p>{escape(case.approach)}</p>
+      </div>
+      <a class="action action--main" href="{escape(whatsapp)}">{escape(text.whatsapp)} <span aria-hidden="true">↗</span></a>
+    </section>
+  </article>
+  <nav class="project-story__links" aria-label="{escape(text.other)}">
+    <a class="project-link" href="{service}">{escape(SERVICES[language]["integral"].heading)}</a>
+    <a class="project-link" href="{home}#obras-reales">{escape(text.works)}</a>
+  </nav>"""
+    return page_frame(
+        language, homepage, PROJECT_FILES, home, heading=case.title, description=case.result,
+        photo=FIREPLACE_PHOTO, image_alt=case.image_alt, schema=schema, content=content,
+    )
 
 
 def label_business(html):
@@ -366,6 +451,19 @@ def link_from_home(language, html):
   {END}
 
 """
+    story = FIREPLACE_PROJECT[language]
+    project_link = f'href="{story.file}"'
+    if project_link not in html:
+        card = fragment(r'<a class="real-works__card" href="images/obras-reales/09\.webp".*?</a>', html)
+        updated_card = re.sub(r' data-works-photo aria-label="[^"]+"', "", card, count=1)
+        updated_card = updated_card.replace(f'href="{FIREPLACE_PHOTO}"', project_link, 1)
+        updated_card = re.sub(
+            r'(<span class="real-works__open">)[^<]+',
+            lambda match: match[1] + escape(story.link),
+            updated_card,
+            count=1,
+        )
+        html = html.replace(card, updated_card, 1)
     return html.replace(marker, directory + marker, 1)
 
 
@@ -373,6 +471,7 @@ def sitemap():
     root = ElementTree.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
     urls = [home_url(lang) for lang in LANGUAGES]
     urls.extend(DOMAIN + service_file(lang, key) for lang in LANGUAGES for key in PHOTOS)
+    urls.extend(DOMAIN + PROJECT_FILES[lang] for lang in LANGUAGES)
     for url in urls:
         ElementTree.SubElement(ElementTree.SubElement(root, "url"), "loc").text = url
     ElementTree.indent(root, space="  ")
@@ -387,6 +486,7 @@ def main():
         path = ROOT / home_file(language)
         homepage = path.read_text(encoding="utf-8")
         outputs[path] = link_from_home(language, homepage)
+        outputs[ROOT / PROJECT_FILES[language]] = project_page(language, homepage)
         for key in PHOTOS:
             page = ROOT / service_file(language, key)
             outputs[page] = service_page(language, key, homepage)
@@ -396,7 +496,7 @@ def main():
         previous = path.read_text(encoding="utf-8") if path.is_file() else None
         if content != previous:
             path.write_text(content, encoding="utf-8")
-    print(f"{len(LANGUAGES) * len(PHOTOS)} páginas de servicios, {len(LANGUAGES)} portadas y sitemap generado.")
+    print(f"{len(LANGUAGES) * len(PHOTOS)} páginas de servicios, {len(LANGUAGES)} portadas y {len(PROJECT_FILES)} fichas de obra generadas.")
 
 
 if __name__ == "__main__":
