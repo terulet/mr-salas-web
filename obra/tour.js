@@ -23,6 +23,7 @@
   const approach = layers[0];
   const approachStart = .18;
   layers.forEach(({image,x,y}) => {
+    image.addEventListener('load', schedule);
     image.style.setProperty('--focus-x', x+'%');
     image.style.setProperty('--focus-y', y+'%');
     image.style.transformOrigin = x+'% '+y+'%';
@@ -46,7 +47,6 @@
     frame.className = 'facade-bridge';
     frame.setAttribute('aria-hidden', 'true');
     photo.className = 'facade-bridge-photo';
-    photo.src = approach.image.src;
     photo.alt = '';
     photo.decoding = 'async';
     frame.append(photo, shade);
@@ -79,6 +79,12 @@
     }
 
     function drawBridge(scroll) {
+      if (geometry && scroll >= geometry.start - window.innerHeight && scroll < geometry.end &&
+          !photo.hasAttribute('src')) {
+        photo.sizes = approach.image.sizes;
+        photo.srcset = approach.image.srcset;
+        photo.src = approach.image.src;
+      }
       const available = geometry && !motion.matches && photo.naturalWidth && Number(facade.style.opacity) >= .999;
       const active = Boolean(available && scroll > geometry.start && scroll < geometry.end);
       journey.toggleAttribute('data-joining', active);
@@ -125,11 +131,15 @@
     let index = 0;
     while (index + 1 < offsets.length && scroll >= offsets[index + 1]) index++;
     const arriving = layers[index+1];
+    if (scroll >= offsets[0] - window.innerHeight) {
+      layers[index].image.loading = 'eager';
+      if (arriving) arriving.image.loading = 'eager';
+    }
     const right = arriving ? offsets[index+1] : tail;
     const progress = clamp((scroll-offsets[index])/Math.max(1,right-offsets[index]));
     // Reach the door before dissolving into the view from just inside it.
     const blendStart = arriving?.turnsRight ? .8 : .59;
-    const blend = arriving && !motion.matches
+    const blend = arriving?.image.complete && arriving.image.naturalWidth && !motion.matches
       ? ease(clamp((progress - blendStart) / (1 - blendStart))) : 0;
     layers.forEach((layer,i) => {
       const current = i===index, next = i===index+1;

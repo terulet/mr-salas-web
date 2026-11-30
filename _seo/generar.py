@@ -9,7 +9,7 @@ from pathlib import Path
 from urllib.parse import urlencode
 from xml.etree import ElementTree
 
-from contenido import FIREPLACE_PROJECT, INTEGRAL_WORK, SECOND_HOME_GUIDES, SERVICES
+from contenido import BUDGET_GUIDES, FIREPLACE_PROJECT, INTEGRAL_WORK, SECOND_HOME_GUIDES, SERVICES
 
 ROOT = Path(__file__).resolve().parent.parent
 DOMAIN = "https://mrsalas.es/"
@@ -250,7 +250,7 @@ def page_frame(language, homepage, pages, home, *, heading, description, photo, 
     <div class="nav__tools">
       <a class="service-page__contact" href="{home}#contacto">{text.contact}</a>
       <details class="lang-menu">
-        <summary aria-label="{text.language} · {LANGUAGES[language]}">{language.upper()}</summary>
+        <summary aria-label="{language.upper()} · {text.language} · {LANGUAGES[language]}">{language.upper()}</summary>
         <ul class="lang-menu__options">
 {options}
         </ul>
@@ -267,12 +267,28 @@ def page_frame(language, homepage, pages, home, *, heading, description, photo, 
 """
 
 
+def budget_section(language, key, whatsapp):
+    guide = BUDGET_GUIDES[language][key]
+    cards = "\n".join(
+        f"      <div><h3>{escape(title)}</h3><p>{escape(detail)}</p></div>"
+        for title, detail in guide.factors
+    )
+    return f"""
+  <section class="second-home" id="presupuesto" aria-labelledby="presupuesto-titulo">
+    <h2 id="presupuesto-titulo">{escape(guide.title)}</h2>
+    <div class="second-home__steps">
+{cards}
+    </div>
+    <a class="action action--main" href="{escape(whatsapp)}">{LABELS[language].whatsapp}</a>
+  </section>"""
+
+
 def service_page(language, key, homepage):
     copy = SERVICES[language][key]
     text = LABELS[language]
     pages = {lang: service_file(lang, key) for lang in LANGUAGES}
     file = pages[language]
-    home = relative(home_file(language), file)
+    home = "../" if language == "es" else relative(home_file(language), file)
     photo_id, width, height = PHOTOS[key]
     photo = f"images/obras-reales/{photo_id}-mini.webp"
     phone = fragment(r'href="tel:\+(\d+)" class="brief__call"', homepage)
@@ -281,6 +297,7 @@ def service_page(language, key, homepage):
     whatsapp = f"https://wa.me/{phone}?{urlencode({'text': message})}"
     work = integral_work(language, file, whatsapp) if key == "integral" else ""
     second_home = second_home_section(language, phone) if key == "integral" else ""
+    budget = budget_section(language, key, whatsapp) if key in BUDGET_GUIDES[language] else ""
     scope = "\n".join(f"        <li>{escape(point)}</li>" for point in copy.points)
     schema = {
         "@context": "https://schema.org",
@@ -321,7 +338,7 @@ def service_page(language, key, homepage):
         <p>{escape(copy.answer)}</p>
       </details>
     </div>
-  </section>{second_home}{work}
+  </section>{budget}{second_home}{work}
   <div class="service-page__area">
     <p>{text.areas}</p>
     <div class="service-page__actions">
@@ -457,6 +474,7 @@ def link_from_home(language, html):
         card = fragment(r'<a class="real-works__card" href="images/obras-reales/09\.webp".*?</a>', html)
         updated_card = re.sub(r' data-works-photo aria-label="[^"]+"', "", card, count=1)
         updated_card = updated_card.replace(f'href="{FIREPLACE_PHOTO}"', project_link, 1)
+        updated_card = re.sub(r'(<img [^>]*?alt=")[^"]+(")', r'\1\2', updated_card, count=1)
         updated_card = re.sub(
             r'(<span class="real-works__open">)[^<]+',
             lambda match: match[1] + escape(story.link),

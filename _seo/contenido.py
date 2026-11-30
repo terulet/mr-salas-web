@@ -612,3 +612,84 @@ SECOND_HOME_GUIDES = {
         message="Hallo Manolo, ik woon verder weg en wil graag over de renovatie van mijn tweede woning overleggen. De woning staat in ",
     ),
 }
+
+@dataclass(frozen=True)
+class BudgetGuide:
+    title: str
+    factors: tuple[tuple[str, str], ...]
+
+
+BUDGET_GUIDES = {
+    "es": {
+        "bathroom": BudgetGuide("Qué cambia el presupuesto de un baño", (
+            ("Distribución e instalaciones", "Mantener el lavabo, el inodoro y la ducha en su sitio simplifica el trabajo. Si se desplazan, se revisan las tomas, los desagües y el espacio disponible."),
+            ("Estado y acabados", "El presupuesto contempla la retirada de lo existente, la preparación de las superficies y los acabados elegidos. Las humedades visibles conviene valorarlas en la visita."),
+            ("Qué enviar a Manolo", "Indica el municipio, las medidas aproximadas y dos o tres fotos del baño completo. Cuéntale si quieres cambiar la distribución o sustituir la bañera por una ducha."),
+        )),
+        "kitchen": BudgetGuide("Qué cambia el presupuesto de una cocina", (
+            ("Distribución y conexiones", "Reutilizar la distribución condiciona menos las instalaciones. Si se mueve el fregadero, la zona de cocción o la extracción, conviene revisar las conexiones en la visita."),
+            ("Muebles y superficies", "Detalla qué se cambia. Un presupuesto puede incluir muebles, encimera, revestimientos, pavimento o trabajos de instalación según lo que acuerdes."),
+            ("Qué enviar a Manolo", "Indica el municipio, las medidas y unas fotos que muestren el conjunto. Señala dónde están el fregadero, la cocción y las puertas, y qué quieres conservar."),
+        )),
+    },
+    "ca": {
+        "bathroom": BudgetGuide("Què condiciona el pressupost d’un bany", (
+            ("Distribució i instal·lacions", "Mantenir el lavabo, el vàter i la dutxa al seu lloc simplifica l’obra. Si es mouen, cal revisar les preses, els desguassos i l’espai disponible."),
+            ("Estat i acabats", "El pressupost té en compte la retirada del que hi ha, la preparació de les superfícies i els acabats triats. Durant la visita es poden valorar les humitats visibles."),
+            ("Què pots enviar a en Manolo", "Indica el municipi, les mides aproximades i dues o tres fotos del bany sencer. Explica si vols canviar la distribució o substituir la banyera per una dutxa."),
+        )),
+        "kitchen": BudgetGuide("Què condiciona el pressupost d’una cuina", (
+            ("Distribució i connexions", "Mantenir la distribució limita els canvis a les instal·lacions. Si es mou l’aigüera, la zona de cocció o l’extracció, convé revisar les connexions durant la visita."),
+            ("Mobles i superfícies", "Concreta què vols canviar. El pressupost pot incloure mobles, taulell, revestiments, paviment o treballs d’instal·lació segons el que acordeu."),
+            ("Què pots enviar a en Manolo", "Indica el municipi, les mides i unes fotos del conjunt. Assenyala on són l’aigüera, la zona de cocció i les portes, i què vols conservar."),
+        )),
+    },
+    "fr": {
+        "bathroom": BudgetGuide("Ce qui fait varier le devis d’une salle de bains", (
+            ("Agencement et réseaux", "Conserver l’emplacement du lavabo, des toilettes et de la douche simplifie les travaux. En cas de déplacement, il faut examiner les arrivées d’eau, les évacuations et l’espace disponible."),
+            ("État des lieux et finitions", "Le devis tient compte de la dépose, de la préparation des surfaces et des finitions choisies. Les traces d’humidité sont à examiner lors de la visite."),
+            ("À envoyer à Manolo", "Indiquez la commune, les dimensions approximatives et joignez deux ou trois photos d’ensemble. Précisez si vous souhaitez modifier l’agencement ou remplacer la baignoire par une douche."),
+        )),
+        "kitchen": BudgetGuide("Ce qui fait varier le devis d’une cuisine", (
+            ("Agencement et raccordements", "Conserver l’agencement limite les modifications des réseaux. Si l’évier, la cuisson ou l’extraction sont déplacés, les raccordements sont à vérifier sur place."),
+            ("Meubles et surfaces", "Précisez ce qui doit changer. Le devis peut inclure meubles, plan de travail, revêtements, sol ou raccordements selon le périmètre convenu."),
+            ("À envoyer à Manolo", "Indiquez la commune et les dimensions, avec des photos d’ensemble. Montrez l’emplacement de l’évier, de la cuisson et des portes, ainsi que ce que vous voulez conserver."),
+        )),
+    },
+    "en": {
+        "bathroom": BudgetGuide("What affects a bathroom renovation quote", (
+            ("Layout and plumbing", "Keeping the basin, toilet and shower in place simplifies the job. Moving them calls for a check of the water supply, drainage and available space."),
+            ("Condition and finishes", "The quote accounts for removal, surface preparation and the finishes you choose. Any visible damp should be looked at during the first visit."),
+            ("What to send Manolo", "Share the town, approximate measurements and two or three photos of the whole bathroom. Say whether you want a different layout or to replace a bath with a shower."),
+        )),
+        "kitchen": BudgetGuide("What affects a kitchen renovation quote", (
+            ("Layout and connections", "Keeping the existing layout limits work on utilities. If you move a sink, hob or extractor, the connections need a look during the visit."),
+            ("Cabinets and surfaces", "Set out what you want to change. The quote can cover cabinets, worktops, wall finishes, flooring or fitting work, depending on what you agree."),
+            ("What to send Manolo", "Share the town, approximate measurements and a few wide photos. Point out the sink, cooking area and doors, and say what you want to keep."),
+        )),
+    },
+    "de": {
+        "bathroom": BudgetGuide("Was den Kostenvoranschlag für ein Bad beeinflusst", (
+            ("Aufteilung und Anschlüsse", "Bleiben Waschtisch, WC und Dusche an ihrem Platz, ist der Umbau einfacher. Beim Versetzen werden Anschlüsse, Abflüsse und der verfügbare Platz geprüft."),
+            ("Zustand und Oberflächen", "Der Kostenvoranschlag berücksichtigt den Ausbau, die Vorbereitung der Flächen und die gewählten Materialien. Sichtbare Feuchtigkeit lässt sich beim Termin beurteilen."),
+            ("Was Sie Manolo schicken können", "Nennen Sie den Ort und die ungefähren Maße und senden Sie zwei oder drei Fotos vom ganzen Bad. Sagen Sie, ob Sie die Aufteilung ändern oder die Wanne durch eine Dusche ersetzen möchten."),
+        )),
+        "kitchen": BudgetGuide("Was den Kostenvoranschlag für eine Küche beeinflusst", (
+            ("Aufteilung und Anschlüsse", "Bleibt die bestehende Aufteilung, sind weniger Änderungen an den Leitungen nötig. Werden Spüle, Kochfeld oder Abzug versetzt, sollten die Anschlüsse vor Ort geprüft werden."),
+            ("Möbel und Oberflächen", "Beschreiben Sie, was sich ändern soll. Je nach Vereinbarung umfasst der Kostenvoranschlag Möbel, Arbeitsplatte, Wandbeläge, Boden oder Montagearbeiten."),
+            ("Was Sie Manolo schicken können", "Nennen Sie Ort und ungefähre Maße und senden Sie Übersichtsaufnahmen. Zeigen Sie Spüle, Kochbereich und Türen und nennen Sie, was erhalten bleiben soll."),
+        )),
+    },
+    "nl": {
+        "bathroom": BudgetGuide("Wat de offerte voor een badkamer bepaalt", (
+            ("Indeling en aansluitingen", "Als wastafel, toilet en douche op hun plaats blijven, is de verbouwing eenvoudiger. Bij verplaatsing worden leidingen, afvoeren en de beschikbare ruimte bekeken."),
+            ("Staat en afwerking", "De offerte houdt rekening met sloopwerk, voorbereiding en de gekozen afwerking. Zichtbaar vocht kan tijdens het bezoek worden beoordeeld."),
+            ("Wat je aan Manolo kunt sturen", "Noem de plaats en de afmetingen bij benadering en stuur twee of drie overzichtsfoto’s. Vertel of je de indeling wilt wijzigen of het bad door een douche wilt vervangen."),
+        )),
+        "kitchen": BudgetGuide("Wat de offerte voor een keuken bepaalt", (
+            ("Indeling en aansluitingen", "Door de bestaande indeling te behouden, hoeven er minder aansluitingen te veranderen. Bij verplaatsing van spoelbak, kookplaat of afzuiging worden de aansluitingen ter plaatse bekeken."),
+            ("Kasten en oppervlakken", "Geef aan wat je wilt vervangen. De offerte kan kasten, werkblad, wandafwerking, vloer of montage omvatten, afhankelijk van wat je afspreekt."),
+            ("Wat je aan Manolo kunt sturen", "Noem de plaats, geef globale maten en stuur overzichtsfoto’s van de hele keuken. Laat zien waar spoelbak, kookplek en deuren zitten en wat je wilt behouden."),
+        )),
+    },
+}
