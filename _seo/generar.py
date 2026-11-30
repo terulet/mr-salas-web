@@ -9,10 +9,12 @@ from pathlib import Path
 from urllib.parse import urlencode
 from xml.etree import ElementTree
 
-from contenido import INTEGRAL_WORK, SERVICES
+from contenido import INTEGRAL_WORK, SECOND_HOME_GUIDES, SERVICES
 
 ROOT = Path(__file__).resolve().parent.parent
 DOMAIN = "https://mrsalas.es/"
+BUSINESS_ID = f"{DOMAIN}#empresa"
+BUSINESS_NAME = "Construcciones y Reformas M.R. Salas"
 LANGUAGES = {
     "es": "Español", "ca": "Català", "fr": "Français",
     "en": "English", "de": "Deutsch", "nl": "Nederlands",
@@ -167,6 +169,24 @@ def integral_work(language, file, whatsapp):
   </section>"""
 
 
+def second_home_section(language, phone):
+    guide = SECOND_HOME_GUIDES[language]
+    steps = "\n".join(
+        f"      <div><h3>{escape(heading)}</h3><p>{escape(detail)}</p></div>"
+        for heading, detail in guide.steps
+    )
+    whatsapp = f"https://wa.me/{phone}?{urlencode({'text': guide.message})}"
+    return f"""
+  <section class="second-home" id="segunda-residencia" aria-labelledby="segunda-residencia-titulo">
+    <h2 id="segunda-residencia-titulo">{escape(guide.title)}</h2>
+    <p class="second-home__intro">{escape(guide.intro)}</p>
+    <div class="second-home__steps">
+{steps}
+    </div>
+    <a class="action action--main" href="{escape(whatsapp)}">{escape(guide.cta)}</a>
+  </section>"""
+
+
 def service_page(language, key, homepage):
     copy = SERVICES[language][key]
     text = LABELS[language]
@@ -186,6 +206,7 @@ def service_page(language, key, homepage):
     message = text.message.format(service=service_name)
     whatsapp = f"https://wa.me/{phone}?{urlencode({'text': message})}"
     work = integral_work(language, file, whatsapp) if key == "integral" else ""
+    second_home = second_home_section(language, phone) if key == "integral" else ""
     locale_options = []
     for lang, name in LANGUAGES.items():
         switch = relative(service_file(lang, key), file)
@@ -203,7 +224,8 @@ def service_page(language, key, homepage):
         "areaServed": {"@type": "AdministrativeArea", "name": "Provincia de Girona"},
         "provider": {
             "@type": "HomeAndConstructionBusiness",
-            "name": "Construcciones y Reformas M.R. Salas",
+            "@id": BUSINESS_ID,
+            "name": BUSINESS_NAME,
             "url": DOMAIN,
             "telephone": f"+{phone}",
         },
@@ -220,6 +242,7 @@ def service_page(language, key, homepage):
 <link rel="canonical" href="{url}">
 {alternates(key)}
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="{escape(BUSINESS_NAME)}">
 <meta property="og:title" content="{escape(title)}">
 <meta property="og:description" content="{escape(copy.summary)}">
 <meta property="og:url" content="{url}">
@@ -277,7 +300,7 @@ def service_page(language, key, homepage):
         <p>{escape(copy.answer)}</p>
       </details>
     </div>
-  </section>{work}
+  </section>{second_home}{work}
   <div class="service-page__area">
     <p>{text.areas}</p>
     <div class="service-page__actions">
@@ -298,8 +321,33 @@ def service_page(language, key, homepage):
 """
 
 
+def label_business(html):
+    source = fragment(r'<script type="application/ld\+json">\n(.*?)\n</script>', html)
+    original = source
+    record = json.loads(source)
+    if record["@type"] != "HomeAndConstructionBusiness" or record["url"] != DOMAIN:
+        raise ValueError("Expected the business entity for mrsalas.es")
+    fields = {
+        "name": BUSINESS_NAME,
+        "@id": BUSINESS_ID,
+        "alternateName": "M.R. Salas",
+    }
+    for key, value in fields.items():
+        line = f'  "{key}": {json.dumps(value, ensure_ascii=False)},'
+        if key in record:
+            previous = f'  "{key}": {json.dumps(record[key], ensure_ascii=False)},'
+            source = source.replace(previous, line, 1)
+        else:
+            insert_at = source.index('\n  "description":')
+            source = source[:insert_at] + "\n" + line + source[insert_at:]
+    if any(json.loads(source).get(key) != value for key, value in fields.items()):
+        raise ValueError("The business identity could not be updated")
+    return html.replace(original, source, 1)
+
+
 def link_from_home(language, html):
     file = home_file(language)
+    html = label_business(html)
     text = LABELS[language]
     html = re.sub(rf"  {BEGIN}.*?{END}\n\n", "", html, count=1, flags=re.DOTALL)
     stylesheet = '<link rel="stylesheet" href="servicios-seo.css">\n'

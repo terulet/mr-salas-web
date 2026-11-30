@@ -481,3 +481,82 @@ INTEGRAL_WORK = {
         cta="Vertel me wat je wilt renoveren",
     ),
 }
+
+
+@dataclass(frozen=True)
+class SecondHomeGuide:
+    title: str
+    intro: str
+    steps: tuple
+    cta: str
+    message: str
+
+
+SECOND_HOME_GUIDES = {
+    "es": SecondHomeGuide(
+        title="¿Cómo reformar una segunda residencia en Roses si vives fuera?",
+        intro="Cuéntale a Manolo qué quieres cambiar, dónde está la vivienda y cuándo puedes estar allí. Si tienes fotos del estado actual, envíalas junto con la consulta.",
+        steps=(
+            ("Organiza la primera visita", "Indica cuándo vienes a Roses o si alguien de confianza puede abrir la vivienda. Acordad con Manolo cómo hacer la visita antes de fijar fechas."),
+            ("Prepara la consulta de presupuesto", "Dinos qué estancias quieres reformar y qué es prioritario. Añade fotos y medidas aproximadas si las tienes. La visita sirve para revisar el estado de la vivienda y concretar el alcance."),
+            ("Acuerda cómo seguir la obra", "Si vas a estar fuera, habla con Manolo antes de empezar sobre cuándo revisaréis el avance, cómo resolveréis dudas y quién dará el visto bueno a los cambios."),
+        ),
+        cta="Consultar por mi segunda residencia",
+        message="Hola, Manolo. Vivo fuera y quiero consultar una reforma de mi segunda residencia. El municipio es ",
+    ),
+    "ca": SecondHomeGuide(
+        title="Com reformar una segona residència a Roses si vius fora?",
+        intro="Explica a en Manolo què vols canviar, on és l’habitatge i quan hi pots ser. Si tens fotos de l’estat actual, envia-les amb la consulta.",
+        steps=(
+            ("Organitza la primera visita", "Indica quan vens a Roses o si algú de confiança pot obrir l’habitatge. Acordeu amb en Manolo com fareu la visita abans de fixar les dates."),
+            ("Prepara la consulta del pressupost", "Digues quines estances vols reformar i què és prioritari. Afegeix fotos i mides aproximades si en tens. La visita serveix per revisar l’estat de l’habitatge i concretar l’abast de l’obra."),
+            ("Acorda com seguir l’obra", "Si seràs fora, parla amb en Manolo abans de començar sobre quan revisareu l’avanç, com resoldreu els dubtes i qui donarà el vistiplau als canvis."),
+        ),
+        cta="Consulta per la meva segona residència",
+        message="Hola, Manolo. Visc fora i voldria fer-te una consulta sobre la reforma de la meva segona residència. El municipi és ",
+    ),
+    "fr": SecondHomeGuide(
+        title="Comment rénover une résidence secondaire à Roses quand on vit loin ?",
+        intro="Indiquez à Manolo ce que vous souhaitez rénover, où se trouve le logement et quand vous pourrez être sur place. Si vous avez des photos de l’état actuel, joignez-les à votre message.",
+        steps=(
+            ("Organiser la première visite", "Précisez vos prochaines dates de séjour à Roses ou dites si une personne de confiance peut ouvrir le logement. Convenez avec Manolo du déroulement de la visite avant de fixer une date."),
+            ("Préparer la demande de devis", "Listez les pièces à rénover et vos priorités. Ajoutez des photos et des mesures approximatives si vous en avez. La visite permet de voir l’état du logement et de préciser les travaux à prévoir."),
+            ("Convenir du suivi des travaux", "Si vous êtes absent, voyez avec Manolo avant le démarrage quand faire le point, comment lui poser vos questions et qui devra valider les éventuelles modifications."),
+        ),
+        cta="Parler de ma résidence secondaire",
+        message="Bonjour Manolo. Je vis loin de Roses et j’aimerais vous parler de la rénovation de ma résidence secondaire. Le logement se trouve à ",
+    ),
+    "en": SecondHomeGuide(
+        title="How can you renovate a second home in Roses when you live elsewhere?",
+        intro="Tell Manolo what you want to change, where the property is and when you can be there. If you have photos of its current condition, send them with your enquiry.",
+        steps=(
+            ("Arrange the first visit", "Say when you will next be in Roses or whether someone you trust can let Manolo in. Agree how the property visit will work before setting a date."),
+            ("Prepare your request for a quote", "List the rooms you want to renovate and your priorities. Add photos and approximate measurements if you have them. The visit is a chance to check the property and agree on the scope of the work."),
+            ("Agree how to follow the work", "If you will be away, talk to Manolo before work starts about when to check progress, how to raise questions and who will approve changes."),
+        ),
+        cta="Ask about my second home",
+        message="Hi Manolo. I live elsewhere and would like to ask about renovating my second home. The property is in ",
+    ),
+    "de": SecondHomeGuide(
+        title="Wie lässt sich ein Zweitwohnsitz in Roses aus der Ferne renovieren?",
+        intro="Schildern Sie Manolo, was Sie verändern möchten, wo die Immobilie liegt und wann Sie vor Ort sein können. Wenn Sie Fotos vom aktuellen Zustand haben, schicken Sie diese mit Ihrer Anfrage.",
+        steps=(
+            ("Den ersten Termin organisieren", "Nennen Sie Ihre nächsten Termine in Roses oder sagen Sie, ob eine Vertrauensperson die Immobilie aufschließen kann. Klären Sie mit Manolo, wie die Besichtigung ablaufen soll, bevor Sie einen Termin festlegen."),
+            ("Die Angebotsanfrage vorbereiten", "Listen Sie die Räume auf, die Sie renovieren möchten, und nennen Sie Ihre Prioritäten. Ergänzen Sie, falls vorhanden, Fotos und ungefähre Maße. Bei der Besichtigung lassen sich Zustand und Umfang der Arbeiten klären."),
+            ("Die Abstimmung während der Arbeiten klären", "Wenn Sie nicht vor Ort sind, besprechen Sie vor Beginn mit Manolo, wann Sie den Fortschritt besprechen, wie Sie Rückfragen klären und wer Änderungen freigibt."),
+        ),
+        cta="Für meinen Zweitwohnsitz anfragen",
+        message="Hallo Manolo, ich wohne weiter weg und möchte mich zur Renovierung meines Zweitwohnsitzes beraten lassen. Die Immobilie befindet sich in ",
+    ),
+    "nl": SecondHomeGuide(
+        title="Hoe renoveer je een tweede huis in Roses als je ergens anders woont?",
+        intro="Vertel Manolo wat je wilt veranderen, waar de woning ligt en wanneer je er kunt zijn. Stuur foto’s van de huidige situatie mee als je die hebt.",
+        steps=(
+            ("Regel het eerste bezoek", "Geef aan wanneer je in Roses bent of wie je vertrouwt om de deur te openen. Stem met Manolo af hoe het bezoek verloopt voordat je een datum afspreekt."),
+            ("Bereid je offerteaanvraag voor", "Geef aan welke ruimtes je wilt renoveren en wat voorrang heeft. Voeg foto’s en geschatte maten toe als je die hebt. Tijdens het bezoek bekijken jullie de staat van de woning en bepalen jullie welke werkzaamheden nodig zijn."),
+            ("Spreek af hoe je de verbouwing volgt", "Als je afwezig bent, bespreek dan vooraf met Manolo wanneer jullie de voortgang doornemen, hoe je vragen stelt en wie wijzigingen goedkeurt."),
+        ),
+        cta="Vraag naar mijn tweede woning",
+        message="Hallo Manolo, ik woon verder weg en wil graag over de renovatie van mijn tweede woning overleggen. De woning staat in ",
+    ),
+}
