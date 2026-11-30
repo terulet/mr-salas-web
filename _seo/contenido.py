@@ -428,7 +428,7 @@ class CompletedWork:
     approach: str
     image_alt: str
     caption: str
-    cta: str
+    cta: str = ""
 
 
 INTEGRAL_WORK = {
@@ -489,8 +489,8 @@ class ProjectStory:
     link: str
     photo: str
     details: str
-    fireplace: str
-    beams: str
+    first_detail: str
+    second_detail: str
     cta: str
     message: str
 
@@ -532,6 +532,210 @@ FIREPLACE_PROJECT = {
         "Zichtbare houten balken aan het plafond", "Ik wil iets soortgelijks",
         "Hallo Manolo, ik zag de woonkamer met de haard op je website en wil graag iets soortgelijks. Mijn woning staat in ",
     ),
+}
+
+
+@dataclass(frozen=True)
+class Project:
+    photo_id: str
+    width: int
+    height: int
+    thumb_width: int
+    crops: tuple[str, str]
+    translations: dict[str, tuple[CompletedWork, ProjectStory]]
+    location: str = ""
+
+    @property
+    def original(self):
+        return f"images/obras-reales/{self.photo_id}.webp"
+
+    @property
+    def thumbnail(self):
+        return f"images/obras-reales/{self.photo_id}-mini.webp"
+
+
+KITCHEN_PROJECT = {
+    "es": (
+        CompletedWork(
+            "Cocina abierta al salón en Roses",
+            "Una encimera roja recorre la pared y gira para formar una península. Los muebles blancos marcan la zona de trabajo y dejan un paso abierto hacia el salón.",
+            "Si quieres abrir tu cocina al salón, en la primera visita Manolo puede revisar por dónde conviene pasar y qué conexiones habría que mover.",
+            "Cocina abierta con encimera roja, muebles blancos y el salón al fondo",
+            "La cocina terminada, con la península hacia el salón.",
+        ),
+        ProjectStory(
+            "proyectos/cocina-abierta-en-roses.html", "Ver la obra", "Ampliar foto", "Detalles de la cocina",
+            "Encimera roja sobre los muebles blancos", "La península y el paso hacia el salón", "Quiero hacer algo parecido",
+            "Hola, Manolo. He visto la cocina abierta de Roses en tu web y quiero consultar una reforma parecida. Mi vivienda está en ",
+        ),
+    ),
+    "ca": (
+        CompletedWork(
+            "Cuina oberta a la sala d’estar a Roses",
+            "Un taulell vermell ressegueix la paret i gira per formar una península. Els mobles blancs delimiten la zona de treball i deixen un pas obert cap a la sala.",
+            "Si vols obrir la cuina a la sala d’estar, a la primera visita en Manolo pot revisar per on convé passar i quines instal·lacions caldria moure.",
+            "Cuina oberta amb taulell vermell, mobles blancs i la sala al fons",
+            "La cuina acabada, amb la península cap a la sala.",
+        ),
+        ProjectStory(
+            "ca/projectes/cuina-oberta-a-roses.html", "Veure l’obra", "Amplia la foto", "Detalls de la cuina",
+            "Taulell vermell sobre els mobles blancs", "La península i el pas cap a la sala", "Vull fer una cosa semblant",
+            "Hola, Manolo. He vist la cuina oberta de Roses al teu web i voldria consultar-te una reforma semblant. El meu habitatge és a ",
+        ),
+    ),
+    "fr": (
+        CompletedWork(
+            "Cuisine ouverte sur le salon à Roses",
+            "Le plan de travail rouge longe le mur puis forme un îlot en retour. Les meubles blancs délimitent la zone de travail et laissent un passage libre vers le salon.",
+            "Pour ouvrir votre cuisine sur le salon, Manolo peut examiner dès la première visite la circulation et les raccordements à déplacer.",
+            "Cuisine ouverte avec plan de travail rouge, meubles blancs et salon à l’arrière-plan",
+            "La cuisine terminée, avec le retour du plan de travail vers le salon.",
+        ),
+        ProjectStory(
+            "fr/realisations/cuisine-ouverte-a-roses.html", "Voir la réalisation", "Agrandir la photo", "Détails de la cuisine",
+            "Le plan de travail rouge et les meubles blancs", "Le retour du plan de travail et le passage vers le salon", "J’aimerais un projet similaire",
+            "Bonjour Manolo. J’ai vu votre cuisine ouverte à Roses et je souhaite discuter d’une rénovation similaire. Mon logement se trouve à ",
+        ),
+    ),
+    "en": (
+        CompletedWork(
+            "Open-plan kitchen in Roses",
+            "A red worktop runs along the wall and turns into a peninsula. White cabinets define the working area and leave a clear route into the living room.",
+            "If you want to open your kitchen up to the living room, Manolo can look at the layout and which connections might need moving during the first visit.",
+            "Open-plan kitchen with a red worktop, white cabinetry and the living room beyond",
+            "The finished kitchen, with the peninsula facing the living room.",
+        ),
+        ProjectStory(
+            "en/projects/open-plan-kitchen-in-roses.html", "View project", "Enlarge photo", "Kitchen details",
+            "Red worktop above white cabinets", "The peninsula and the route into the living room", "I’d like something similar",
+            "Hi Manolo. I saw the open-plan kitchen in Roses on your site and would like to ask about something similar. My property is in ",
+        ),
+    ),
+    "de": (
+        CompletedWork(
+            "Offene Küche mit Wohnbereich in Roses",
+            "Eine rote Arbeitsplatte verläuft entlang der Wand und geht in eine Halbinsel über. Weiße Schränke fassen den Arbeitsbereich ein und lassen den Durchgang zum Wohnzimmer frei.",
+            "Wenn Sie Ihre Küche zum Wohnzimmer öffnen möchten, kann Manolo beim ersten Termin den Durchgang und die Anschlüsse prüfen.",
+            "Offene Küche mit roter Arbeitsplatte, weißen Schränken und Blick ins Wohnzimmer",
+            "Die fertige Küche mit der Halbinsel zum Wohnzimmer.",
+        ),
+        ProjectStory(
+            "de/projekte/offene-kueche-in-roses.html", "Projekt ansehen", "Foto vergrößern", "Details der Küche",
+            "Rote Arbeitsplatte über weißen Schränken", "Halbinsel und Durchgang zum Wohnzimmer", "Ich plane etwas Ähnliches",
+            "Hallo Manolo, ich habe die offene Küche in Roses auf Ihrer Website gesehen und möchte nach einem ähnlichen Umbau fragen. Meine Immobilie befindet sich in ",
+        ),
+    ),
+    "nl": (
+        CompletedWork(
+            "Open keuken aan de woonkamer in Roses",
+            "Een rood werkblad loopt langs de wand en vormt in de hoek een schiereiland. Witte kasten bakenen de werkruimte af en laten de doorgang naar de woonkamer vrij.",
+            "Wil je een open keuken? Tijdens het eerste bezoek kan Manolo de loopruimte en de aansluitingen bekijken die eventueel moeten worden verplaatst.",
+            "Open keuken met rood werkblad, witte kasten en de woonkamer op de achtergrond",
+            "De afgewerkte keuken, met het schiereiland aan de woonkamer.",
+        ),
+        ProjectStory(
+            "nl/projecten/open-keuken-in-roses.html", "Bekijk het project", "Foto vergroten", "Details van de keuken",
+            "Rood werkblad boven de witte kasten", "Het schiereiland en de doorgang naar de woonkamer", "Ik wil iets soortgelijks",
+            "Hallo Manolo, ik zag de open keuken in Roses op je website en wil graag iets soortgelijks bespreken. Mijn woning staat in ",
+        ),
+    ),
+}
+
+
+BATHROOM_PROJECT = {
+    "es": (
+        CompletedWork(
+            "Baño con dos lavabos en Roses",
+            "Dos muebles de madera con lavabo y espejo redondo enmarcan la entrada a la ducha. La mampara de vidrio deja ver las ventanas del fondo y mantiene la luz en toda la estancia.",
+            "Para organizar un baño con dos lavabos, Manolo puede revisar en la primera visita cuánto paso queda libre y cómo encajan la ducha y los muebles.",
+            "Baño con dos lavabos separados, espejos redondos y ducha con mampara al fondo",
+            "El baño terminado, visto desde la entrada.",
+        ),
+        ProjectStory(
+            "proyectos/bano-dos-lavabos-en-roses.html", "Ver la obra", "Ampliar foto", "Detalles del baño",
+            "Mueble de lavabo de madera y espejo redondo", "Ducha acristalada con luz de la ventana", "Quiero hacer algo parecido",
+            "Hola, Manolo. He visto el baño con dos lavabos de Roses en tu web y quiero consultar una reforma parecida. Mi vivienda está en ",
+        ),
+    ),
+    "ca": (
+        CompletedWork(
+            "Bany amb dos lavabos a Roses",
+            "Dos mobles de fusta amb lavabo i mirall rodó emmarquen el pas cap a la dutxa. La mampara de vidre deixa veure les finestres del fons i manté la llum a tota l’estança.",
+            "Per organitzar un bany amb dos lavabos, a la primera visita en Manolo pot revisar l’espai de pas i com hi encaixen la dutxa i els mobles.",
+            "Bany amb dos lavabos separats, miralls rodons i dutxa amb mampara al fons",
+            "El bany acabat, vist des de l’entrada.",
+        ),
+        ProjectStory(
+            "ca/projectes/bany-amb-dos-lavabos-a-roses.html", "Veure l’obra", "Amplia la foto", "Detalls del bany",
+            "Moble de lavabo de fusta i mirall rodó", "Dutxa amb mampara de vidre i llum de la finestra", "Vull fer una cosa semblant",
+            "Hola, Manolo. He vist el bany amb dos lavabos de Roses al teu web i voldria consultar-te una reforma semblant. El meu habitatge és a ",
+        ),
+    ),
+    "fr": (
+        CompletedWork(
+            "Salle de bains à deux vasques à Roses",
+            "Deux meubles en bois, chacun avec sa vasque et son miroir rond, encadrent l’accès à la douche. La paroi vitrée laisse passer la lumière des fenêtres du fond.",
+            "Pour une salle de bains à deux vasques, Manolo peut vérifier dès la première visite l’espace de passage et la place disponible pour la douche et les meubles.",
+            "Salle de bains avec deux vasques séparées, miroirs ronds et douche vitrée au fond",
+            "La salle de bains terminée, vue depuis l’entrée.",
+        ),
+        ProjectStory(
+            "fr/realisations/salle-de-bains-deux-vasques-a-roses.html", "Voir la réalisation", "Agrandir la photo", "Détails de la salle de bains",
+            "Meuble vasque en bois et miroir rond", "Douche vitrée éclairée par la fenêtre", "J’aimerais un projet similaire",
+            "Bonjour Manolo. J’ai vu votre salle de bains à deux vasques à Roses et je souhaite discuter d’une rénovation similaire. Mon logement se trouve à ",
+        ),
+    ),
+    "en": (
+        CompletedWork(
+            "Bathroom with two basins in Roses",
+            "Two wooden vanity units, each with a basin and round mirror, frame the way to the shower. Its glass screen lets light from the windows reach the rest of the room.",
+            "For a bathroom with two basins, Manolo can check the clearances and how the shower and vanity units will fit during the first visit.",
+            "Bathroom with two separate basins, round mirrors and a glass-screened shower beyond",
+            "The finished bathroom, seen from the entrance.",
+        ),
+        ProjectStory(
+            "en/projects/two-basin-bathroom-in-roses.html", "View project", "Enlarge photo", "Bathroom details",
+            "Wooden vanity unit and round mirror", "Glass shower screen and daylight from the window", "I’d like something similar",
+            "Hi Manolo. I saw the bathroom with two basins in Roses on your site and would like to ask about something similar. My property is in ",
+        ),
+    ),
+    "de": (
+        CompletedWork(
+            "Bad mit zwei Waschplätzen in Roses",
+            "Zwei Holzwaschtische mit je einem Becken und einem runden Spiegel rahmen den Weg zur Dusche ein. Durch die Glasabtrennung fällt Tageslicht von den hinteren Fenstern in den Raum.",
+            "Für ein Bad mit zwei Waschplätzen kann Manolo beim ersten Termin den Durchgang und den Platz für Dusche und Waschtische prüfen.",
+            "Badezimmer mit zwei getrennten Waschplätzen, runden Spiegeln und Glasdusche im Hintergrund",
+            "Das fertige Bad vom Eingang aus gesehen.",
+        ),
+        ProjectStory(
+            "de/projekte/bad-mit-zwei-waschplaetzen-in-roses.html", "Projekt ansehen", "Foto vergrößern", "Details des Badezimmers",
+            "Holzwaschtisch mit rundem Spiegel", "Dusche mit Glasabtrennung und Tageslicht", "Ich plane etwas Ähnliches",
+            "Hallo Manolo, ich habe das Bad mit zwei Waschplätzen in Roses auf Ihrer Website gesehen und möchte nach einem ähnlichen Umbau fragen. Meine Immobilie befindet sich in ",
+        ),
+    ),
+    "nl": (
+        CompletedWork(
+            "Badkamer met twee wastafels in Roses",
+            "Twee houten wastafelmeubels met ronde spiegels flankeren de doorgang naar de douche. De glazen wand laat licht uit de ramen achter in de kamer door.",
+            "Wil je een badkamer met twee wastafels? Manolo kan tijdens het eerste bezoek beoordelen hoeveel loopruimte er is en hoe de douche en meubels passen.",
+            "Badkamer met twee losse wastafels, ronde spiegels en een glazen douchewand achterin",
+            "De afgewerkte badkamer, gezien vanaf de ingang.",
+        ),
+        ProjectStory(
+            "nl/projecten/badkamer-met-twee-wastafels-in-roses.html", "Bekijk het project", "Foto vergroten", "Details van de badkamer",
+            "Houten wastafelmeubel en ronde spiegel", "Glazen douchewand en licht uit het raam", "Ik wil iets soortgelijks",
+            "Hallo Manolo, ik zag de badkamer met twee wastafels in Roses op je website en wil graag iets soortgelijks bespreken. Mijn woning staat in ",
+        ),
+    ),
+}
+
+
+PROJECTS = {
+    "integral": Project("09", 1600, 1200, 700, ("fireplace", "beams"), {
+        lang: (case, FIREPLACE_PROJECT[lang]) for lang, case in INTEGRAL_WORK.items()
+    }),
+    "kitchen": Project("10", 1920, 1440, 700, ("worktop", "peninsula"), KITCHEN_PROJECT, "Roses"),
+    "bathroom": Project("06", 650, 487, 650, ("vanity", "shower"), BATHROOM_PROJECT, "Roses"),
 }
 
 

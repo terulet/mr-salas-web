@@ -295,6 +295,32 @@
   transform-origin: center top;
 }
 
+.project-story__crop--worktop img {
+  object-position: center 73%;
+  transform-origin: 12% 75%;
+}
+
+.project-story__crop--peninsula img {
+  object-position: center 52%;
+  transform-origin: 79% 53%;
+}
+
+.project-story__crop--vanity,
+.project-story__crop--shower {
+  aspect-ratio: 5 / 4;
+}
+
+.project-story__crop--vanity img {
+  object-position: left center;
+  transform: scale(1.75);
+  transform-origin: left 20%;
+}
+
+.project-story__crop--shower img {
+  transform: scale(2);
+  transform-origin: 57% 40%;
+}
+
 .project-story__contact {
   padding: clamp(1.2rem, 3.7vw, 2.75rem);
 }

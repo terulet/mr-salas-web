@@ -9,7 +9,7 @@ from pathlib import Path
 from urllib.parse import urlencode
 from xml.etree import ElementTree
 
-from contenido import BUDGET_GUIDES, FIREPLACE_PROJECT, INTEGRAL_WORK, SECOND_HOME_GUIDES, SERVICES
+from contenido import BUDGET_GUIDES, PROJECTS, SECOND_HOME_GUIDES, SERVICES
 
 ROOT = Path(__file__).resolve().parent.parent
 DOMAIN = "https://mrsalas.es/"
@@ -30,9 +30,10 @@ PHOTOS = {
 }
 BEGIN = "<!-- Inicio de enlaces a servicios -->"
 END = "<!-- Fin de enlaces a servicios -->"
-PROJECT_FILES = {lang: story.file for lang, story in FIREPLACE_PROJECT.items()}
-FIREPLACE_PHOTO = "images/obras-reales/09.webp"
-FIREPLACE_THUMB = "images/obras-reales/09-mini.webp"
+PROJECT_FILES = {
+    key: {lang: story.file for lang, (_, story) in project.translations.items()}
+    for key, project in PROJECTS.items()
+}
 
 
 @dataclass(frozen=True)
@@ -150,12 +151,24 @@ def fragment(pattern, homepage):
     return matches[0]
 
 
+def project_image(project, file, sizes, alt, loading):
+    thumb = relative(project.thumbnail, file)
+    original = relative(project.original, file)
+    responsive = ""
+    if project.thumb_width < project.width:
+        responsive = f' srcset="{thumb} {project.thumb_width}w, {original} {project.width}w" sizes="{sizes}"'
+    return (
+        f'<img src="{thumb}"{responsive} width="{project.width}" height="{project.height}" '
+        f'alt="{escape(alt)}" {loading} decoding="async">'
+    )
+
+
 def integral_work(language, file, whatsapp):
-    case = INTEGRAL_WORK[language]
-    story = FIREPLACE_PROJECT[language]
-    thumb = relative(FIREPLACE_THUMB, file)
-    original = relative(FIREPLACE_PHOTO, file)
-    project = relative(story.file, file)
+    project = PROJECTS["integral"]
+    case, story = project.translations[language]
+    original = relative(project.original, file)
+    link = relative(story.file, file)
+    image = project_image(project, file, "(max-width: 44rem) 90vw, 50vw", case.image_alt, 'loading="lazy"')
     return f"""
   <section class="service-work" id="obra-real" aria-labelledby="obra-real-titulo">
     <div class="service-work__copy">
@@ -164,13 +177,13 @@ def integral_work(language, file, whatsapp):
       <p>{escape(case.result)}</p>
       <p>{escape(case.approach)}</p>
       <div class="service-work__actions">
-        <a class="action action--main" href="{project}">{escape(story.link)} <span aria-hidden="true">↗</span></a>
+        <a class="action action--main" href="{link}">{escape(story.link)} <span aria-hidden="true">↗</span></a>
         <a class="project-link" href="{escape(whatsapp)}">{escape(case.cta)}</a>
       </div>
     </div>
     <figure>
       <a href="{original}">
-        <img src="{thumb}" srcset="{thumb} 700w, {original} 1600w" sizes="(max-width: 44rem) 90vw, 50vw" width="1600" height="1200" alt="{escape(case.image_alt)}" loading="lazy" decoding="async">
+        {image}
       </a>
       <figcaption>{escape(case.caption)}</figcaption>
     </figure>
@@ -291,6 +304,11 @@ def service_page(language, key, homepage):
     home = "../" if language == "es" else relative(home_file(language), file)
     photo_id, width, height = PHOTOS[key]
     photo = f"images/obras-reales/{photo_id}-mini.webp"
+    photo_caption = text.photo
+    if key in PROJECTS and key != "integral":
+        case, story = PROJECTS[key].translations[language]
+        project_link = relative(story.file, file)
+        photo_caption = f'{escape(case.caption)} <a class="project-link" href="{project_link}">{escape(story.link)}</a>'
     phone = fragment(r'href="tel:\+(\d+)" class="brief__call"', homepage)
     service_name = copy.nav if language == "de" else copy.nav[0].lower() + copy.nav[1:]
     message = text.message.format(service=service_name)
@@ -324,7 +342,7 @@ def service_page(language, key, homepage):
     </div>
     <figure>
       <img src="{relative(photo, file)}" width="{width}" height="{height}" alt="{escape(copy.image_alt)}" fetchpriority="high">
-      <figcaption>{text.photo}</figcaption>
+      <figcaption>{photo_caption}</figcaption>
     </figure>
   </section>
   <section class="service-page__scope" aria-labelledby="revision">
@@ -358,14 +376,18 @@ def service_page(language, key, homepage):
     )
 
 
-def project_page(language, homepage):
+def project_page(language, key, homepage):
     text = LABELS[language]
-    case = INTEGRAL_WORK[language]
-    story = FIREPLACE_PROJECT[language]
+    project = PROJECTS[key]
+    case, story = project.translations[language]
     home = "../" if language == "es" else relative(home_file(language), story.file)
-    service = relative(service_file(language, "integral"), story.file)
-    original = relative(FIREPLACE_PHOTO, story.file)
-    thumb = relative(FIREPLACE_THUMB, story.file)
+    service = relative(service_file(language, key), story.file)
+    original = relative(project.original, story.file)
+    image = project_image(
+        project, story.file, "(max-width: 44rem) 94vw, (max-width: 78rem) 58vw, 46rem",
+        case.image_alt, 'fetchpriority="high"',
+    )
+    first_crop, second_crop = project.crops
     phone = fragment(r'href="tel:\+(\d+)" class="brief__call"', homepage)
     whatsapp = f"https://wa.me/{phone}?{urlencode({'text': story.message})}"
     schema = {
@@ -375,9 +397,11 @@ def project_page(language, homepage):
         "description": case.result,
         "url": DOMAIN + story.file,
         "inLanguage": language,
-        "primaryImageOfPage": {"@type": "ImageObject", "contentUrl": DOMAIN + FIREPLACE_PHOTO},
+        "primaryImageOfPage": {"@type": "ImageObject", "contentUrl": DOMAIN + project.original},
         "publisher": {"@id": BUSINESS_ID, "name": BUSINESS_NAME},
     }
+    if project.location:
+        schema["contentLocation"] = {"@type": "Place", "name": project.location}
     content = f"""  <a class="service-page__back" href="{home}#obras-reales"><span aria-hidden="true">←</span> {escape(text.works)}</a>
   <article class="project-story" aria-labelledby="proyecto">
     <header class="project-story__intro">
@@ -385,23 +409,23 @@ def project_page(language, homepage):
       <p>{escape(case.result)}</p>
     </header>
     <figure class="project-story__photo">
-      <img src="{thumb}" srcset="{thumb} 700w, {original} 1600w" sizes="(max-width: 44rem) 94vw, (max-width: 78rem) 58vw, 46rem" width="1600" height="1200" alt="{escape(case.image_alt)}" fetchpriority="high" decoding="async">
+      {image}
       <figcaption><a class="project-link" href="{original}">{escape(story.photo)} <span aria-hidden="true">↗</span></a></figcaption>
     </figure>
     <section class="project-story__details" aria-labelledby="detalles">
       <h2 id="detalles">{escape(story.details)}</h2>
       <div class="project-story__views">
         <figure>
-          <div class="project-story__crop project-story__crop--fireplace">
-            <img src="{original}" alt="" width="1600" height="1200" loading="lazy" decoding="async">
+          <div class="project-story__crop project-story__crop--{first_crop}">
+            <img src="{original}" alt="" width="{project.width}" height="{project.height}" loading="lazy" decoding="async">
           </div>
-          <figcaption>{escape(story.fireplace)}</figcaption>
+          <figcaption>{escape(story.first_detail)}</figcaption>
         </figure>
         <figure>
-          <div class="project-story__crop project-story__crop--beams">
-            <img src="{original}" alt="" width="1600" height="1200" loading="lazy" decoding="async">
+          <div class="project-story__crop project-story__crop--{second_crop}">
+            <img src="{original}" alt="" width="{project.width}" height="{project.height}" loading="lazy" decoding="async">
           </div>
-          <figcaption>{escape(story.beams)}</figcaption>
+          <figcaption>{escape(story.second_detail)}</figcaption>
         </figure>
       </div>
     </section>
@@ -414,12 +438,12 @@ def project_page(language, homepage):
     </section>
   </article>
   <nav class="project-story__links" aria-label="{escape(text.other)}">
-    <a class="project-link" href="{service}">{escape(SERVICES[language]["integral"].heading)}</a>
+    <a class="project-link" href="{service}">{escape(SERVICES[language][key].heading)}</a>
     <a class="project-link" href="{home}#obras-reales">{escape(text.works)}</a>
   </nav>"""
     return page_frame(
-        language, homepage, PROJECT_FILES, home, heading=case.title, description=case.result,
-        photo=FIREPLACE_PHOTO, image_alt=case.image_alt, schema=schema, content=content,
+        language, homepage, PROJECT_FILES[key], home, heading=case.title, description=case.result,
+        photo=project.original, image_alt=case.image_alt, schema=schema, content=content,
     )
 
 
@@ -468,12 +492,15 @@ def link_from_home(language, html):
   {END}
 
 """
-    story = FIREPLACE_PROJECT[language]
-    project_link = f'href="{story.file}"'
-    if project_link not in html:
-        card = fragment(r'<a class="real-works__card" href="images/obras-reales/09\.webp".*?</a>', html)
+    for project in PROJECTS.values():
+        _, story = project.translations[language]
+        project_link = f'href="{story.file}"'
+        if project_link in html:
+            continue
+        original = re.escape(project.original)
+        card = fragment(rf'<a class="real-works__card" href="{original}".*?</a>', html)
         updated_card = re.sub(r' data-works-photo aria-label="[^"]+"', "", card, count=1)
-        updated_card = updated_card.replace(f'href="{FIREPLACE_PHOTO}"', project_link, 1)
+        updated_card = updated_card.replace(f'href="{project.original}"', project_link, 1)
         updated_card = re.sub(r'(<img [^>]*?alt=")[^"]+(")', r'\1\2', updated_card, count=1)
         updated_card = re.sub(
             r'(<span class="real-works__open">)[^<]+',
@@ -489,7 +516,7 @@ def sitemap():
     root = ElementTree.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
     urls = [home_url(lang) for lang in LANGUAGES]
     urls.extend(DOMAIN + service_file(lang, key) for lang in LANGUAGES for key in PHOTOS)
-    urls.extend(DOMAIN + PROJECT_FILES[lang] for lang in LANGUAGES)
+    urls.extend(DOMAIN + pages[lang] for pages in PROJECT_FILES.values() for lang in LANGUAGES)
     for url in urls:
         ElementTree.SubElement(ElementTree.SubElement(root, "url"), "loc").text = url
     ElementTree.indent(root, space="  ")
@@ -499,12 +526,15 @@ def sitemap():
 def main():
     if set(SERVICES) != set(LANGUAGES) or any(set(rows) != set(PHOTOS) for rows in SERVICES.values()):
         raise ValueError("Every language must have the same set of services")
+    if any(key not in PHOTOS or set(project.translations) != set(LANGUAGES) for key, project in PROJECTS.items()):
+        raise ValueError("Every project must match a service and have all languages")
     outputs = {ROOT / "sitemap.xml": sitemap()}
     for language in LANGUAGES:
         path = ROOT / home_file(language)
         homepage = path.read_text(encoding="utf-8")
         outputs[path] = link_from_home(language, homepage)
-        outputs[ROOT / PROJECT_FILES[language]] = project_page(language, homepage)
+        for key, pages in PROJECT_FILES.items():
+            outputs[ROOT / pages[language]] = project_page(language, key, homepage)
         for key in PHOTOS:
             page = ROOT / service_file(language, key)
             outputs[page] = service_page(language, key, homepage)
@@ -514,7 +544,7 @@ def main():
         previous = path.read_text(encoding="utf-8") if path.is_file() else None
         if content != previous:
             path.write_text(content, encoding="utf-8")
-    print(f"{len(LANGUAGES) * len(PHOTOS)} páginas de servicios, {len(LANGUAGES)} portadas y {len(PROJECT_FILES)} fichas de obra generadas.")
+    print(f"{len(LANGUAGES) * len(PHOTOS)} páginas de servicios, {len(LANGUAGES)} portadas y {len(LANGUAGES) * len(PROJECT_FILES)} fichas de obra generadas.")
 
 
 if __name__ == "__main__":
