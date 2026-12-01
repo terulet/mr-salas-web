@@ -408,3 +408,53 @@
     grid-template-columns: 1fr;
   }
 }
+
+.coverage-projects {
+  display: grid;
+  gap: .45rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.coverage-projects a {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .65rem;
+  padding: .35rem .65rem .35rem .35rem;
+  color: inherit;
+  border: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+  border-radius: .4rem;
+  font-size: .9rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+.coverage-projects a:hover,
+.coverage-projects a:focus-visible {
+  border-color: currentColor;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.coverage-projects img {
+  display: block;
+  width: 100%;
+  height: 2.1rem;
+  object-fit: cover;
+  border-radius: .2rem;
+}
+
+.service-page__area--coast {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.service-page__area--coast .service-page__actions {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 44rem) {
+  .service-page__area--coast { grid-template-columns: minmax(0, 1fr); }
+}

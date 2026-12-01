@@ -339,10 +339,14 @@ def service_page(language, key, homepage):
             "telephone": f"+{phone}",
         },
     }
-    coverage = COVERAGE[language][1] if key == "coast" else text.areas
-    nearby = coverage_nearby(language) if key == "coast" else ""
-    work_link = relative(PROJECT_FILES["integral"][language], file) if key == "coast" else home + "#obras-reales"
-    nearby_works = coverage_projects(language, file) if key == "coast" else ""
+    coverage = f"<p>{escape(text.areas)}</p>"
+    area_class = "service-page__area"
+    if key == "coast":
+        area_class += " service-page__area--coast"
+        coverage = f"""<div class="service-page__coverage">
+      {coverage_nearby(language)}
+    </div>
+    {coverage_projects(language, file)}"""
     content = f"""  <a class="service-page__back" href="{home}#tipos-de-reforma"><span aria-hidden="true">←</span> {text.home}</a>
   <section class="service-page__hero" aria-labelledby="servicio">
     <div class="service-page__lead">
@@ -367,10 +371,10 @@ def service_page(language, key, homepage):
       </details>
     </div>
   </section>{budget}{second_home}{work}
-  <div class="service-page__area">
-    <p>{escape(coverage)}</p>{nearby}{nearby_works}
+  <div class="{area_class}">
+    {coverage}
     <div class="service-page__actions">
-      <a href="{work_link}">{text.works}</a>
+      <a href="{home}#obras-reales">{text.works}</a>
       <a href="{home}#contacto">{text.contact}</a>
     </div>
   </div>
@@ -490,10 +494,16 @@ def coverage_nearby(language):
 def coverage_projects(language, source):
     links = []
     for key in ("kitchen", "bathroom"):
-        case, story = PROJECTS[key].translations[language]
+        project = PROJECTS[key]
+        case, story = project.translations[language]
         href = relative(story.file, source)
-        links.append(f'<li><a class="project-link" href="{href}">{escape(case.title)}</a></li>')
-    return '<ul data-coverage-projects="">' + "".join(links) + "</ul>"
+        thumbnail = relative(project.thumbnail, source)
+        links.append(
+            f'<li><a href="{href}"><img src="{thumbnail}" width="80" height="60" alt="" '
+            f'loading="lazy" decoding="async"><span>{escape(case.title)}</span>'
+            '<span aria-hidden="true">↗</span></a></li>'
+        )
+    return '<ul class="coverage-projects" data-coverage-projects="">\n  ' + "\n  ".join(links) + "\n</ul>"
 
 
 def link_from_home(language, html):
@@ -548,7 +558,7 @@ def link_from_home(language, html):
     area_pattern = (r'<h2 id="service-area-title">.*?</h2>\s*<p>.*?</p>'
                     r'(?:\s*<p data-coverage-nearby="">.*?</p>)?'
                     rf'(?:\s*<p><a class="project-link" href="{re.escape(href)}">.*?</a></p>)?'
-                    r'(?:\s*<ul data-coverage-projects="">.*?</ul>)?')
+                    r'(?:\s*<ul (?:class="coverage-projects" )?data-coverage-projects="">.*?</ul>)?')
     html = re.sub(area_pattern, lambda match: new_area, html, count=1, flags=re.DOTALL)
     faq_pattern = r'(<details><summary>[^<]+</summary><p>)[^<]*(</p></details>\n  </section>\n\n  <section class="service-area")'
     html, updated = re.subn(faq_pattern, lambda m: m[1]+escape(faq)+m[2], html, count=1)

@@ -16,3 +16,7 @@
   @media (max-width: 740px) {
     .service-area__grid { grid-template-columns: minmax(0, 1fr); }
   }
+
+.service-area__copy > p:not(.eyebrow) { max-width: 44ch; }
+.service-area__copy .coverage-projects { margin-top: .9rem; max-width: 28rem; }
+#zona-de-trabajo { scroll-margin-top: 6rem; }
