@@ -11,6 +11,10 @@ from xml.etree import ElementTree
 
 from contenido import BUDGET_GUIDES, PROJECTS, SECOND_HOME_GUIDES, SERVICES
 
+from costa import COAST, COVERAGE, NEARBY, NEARBY_LABEL
+
+SERVICES = {language: {**services, "coast": COAST[language]} for language, services in SERVICES.items()}
+
 ROOT = Path(__file__).resolve().parent.parent
 DOMAIN = "https://mrsalas.es/"
 BUSINESS_ID = f"{DOMAIN}#empresa"
@@ -26,7 +30,7 @@ SERVICE_DIRECTORIES = {
 PHOTOS = {
     "integral": ("09", 700, 525), "kitchen": ("10", 700, 525),
     "bathroom": ("06", 650, 487), "facade": ("04", 700, 523),
-    "terrace": ("02", 700, 525),
+    "terrace": ("02", 700, 525), "coast": ("09", 700, 525),
 }
 BEGIN = "<!-- Inicio de enlaces a servicios -->"
 END = "<!-- Fin de enlaces a servicios -->"
@@ -324,7 +328,9 @@ def service_page(language, key, homepage):
         "description": copy.summary,
         "url": DOMAIN + file,
         "image": DOMAIN + photo,
-        "areaServed": {"@type": "AdministrativeArea", "name": "Provincia de Girona"},
+        "areaServed": ([{"@type": "Place", "name": place} for place in
+                        ("Costa Brava", *NEARBY, "L’Escala", "El Port de la Selva", "Begur")]
+                       if key == "coast" else {"@type": "AdministrativeArea", "name": "Provincia de Girona"}),
         "provider": {
             "@type": "HomeAndConstructionBusiness",
             "@id": BUSINESS_ID,
@@ -333,6 +339,10 @@ def service_page(language, key, homepage):
             "telephone": f"+{phone}",
         },
     }
+    coverage = COVERAGE[language][1] if key == "coast" else text.areas
+    nearby = coverage_nearby(language) if key == "coast" else ""
+    work_link = relative(PROJECT_FILES["integral"][language], file) if key == "coast" else home + "#obras-reales"
+    nearby_works = coverage_projects(language, file) if key == "coast" else ""
     content = f"""  <a class="service-page__back" href="{home}#tipos-de-reforma"><span aria-hidden="true">←</span> {text.home}</a>
   <section class="service-page__hero" aria-labelledby="servicio">
     <div class="service-page__lead">
@@ -358,9 +368,9 @@ def service_page(language, key, homepage):
     </div>
   </section>{budget}{second_home}{work}
   <div class="service-page__area">
-    <p>{text.areas}</p>
+    <p>{escape(coverage)}</p>{nearby}{nearby_works}
     <div class="service-page__actions">
-      <a href="{home}#obras-reales">{text.works}</a>
+      <a href="{work_link}">{text.works}</a>
       <a href="{home}#contacto">{text.contact}</a>
     </div>
   </div>
@@ -471,6 +481,21 @@ def label_business(html):
     return html.replace(original, source, 1)
 
 
+def coverage_nearby(language):
+    places = ", ".join(NEARBY[1:])
+    return (f'<p data-coverage-nearby="">'
+            f'{escape(NEARBY_LABEL[language])} <strong>{escape(places)}</strong>.</p>')
+
+
+def coverage_projects(language, source):
+    links = []
+    for key in ("kitchen", "bathroom"):
+        case, story = PROJECTS[key].translations[language]
+        href = relative(story.file, source)
+        links.append(f'<li><a class="project-link" href="{href}">{escape(case.title)}</a></li>')
+    return '<ul data-coverage-projects="">' + "".join(links) + "</ul>"
+
+
 def link_from_home(language, html):
     file = home_file(language)
     html = label_business(html)
@@ -509,6 +534,26 @@ def link_from_home(language, html):
             count=1,
         )
         html = html.replace(card, updated_card, 1)
+    title, summary, link, faq = COVERAGE[language]
+    html = html.replace('<p class="salas-place">Roses · Alt Empordà</p>',
+                        '<p class="salas-place">Roses · Costa Brava</p>', 1)
+    area = fragment(r'<h2 id="service-area-title">.*?</h2>\s*<p>.*?</p>', html)
+    href = service_file(language, "coast")
+    new_area = (f'<h2 id="service-area-title">{escape(title)}</h2>\n'
+                f'        <p>{escape(summary)}</p>\n'
+                f'        {coverage_nearby(language)}\n'
+                f'        <p><a class="project-link" href="{href}">{escape(link)} '
+                '<span aria-hidden="true">↗</span></a></p>\n'
+                f'        {coverage_projects(language, file)}')
+    area_pattern = (r'<h2 id="service-area-title">.*?</h2>\s*<p>.*?</p>'
+                    r'(?:\s*<p data-coverage-nearby="">.*?</p>)?'
+                    rf'(?:\s*<p><a class="project-link" href="{re.escape(href)}">.*?</a></p>)?'
+                    r'(?:\s*<ul data-coverage-projects="">.*?</ul>)?')
+    html = re.sub(area_pattern, lambda match: new_area, html, count=1, flags=re.DOTALL)
+    faq_pattern = r'(<details><summary>[^<]+</summary><p>)[^<]*(</p></details>\n  </section>\n\n  <section class="service-area")'
+    html, updated = re.subn(faq_pattern, lambda m: m[1]+escape(faq)+m[2], html, count=1)
+    if updated != 1 or not area:
+        raise ValueError(f"Cannot update coverage for {file}")
     return html.replace(marker, directory + marker, 1)
 
 
