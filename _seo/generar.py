@@ -4,6 +4,7 @@ import json
 import posixpath
 import re
 from dataclasses import dataclass
+from hashlib import sha256
 from html import escape
 from pathlib import Path
 from urllib.parse import urlencode
@@ -148,6 +149,11 @@ def service_links(language, source, current=None):
     return "\n".join(result)
 
 
+def stylesheet_url(name, source):
+    revision = sha256((ROOT / name).read_bytes()).hexdigest()[:12]
+    return f"{relative(name, source)}?v={revision}"
+
+
 def fragment(pattern, homepage):
     matches = re.findall(pattern, homepage, re.DOTALL)
     if len(matches) != 1:
@@ -254,7 +260,7 @@ def page_frame(language, homepage, pages, home, *, heading, description, photo, 
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=Young+Serif&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{relative('style.css', file)}">
 <link rel="stylesheet" href="{relative('idiomas.css', file)}">
-<link rel="stylesheet" href="{relative('servicios-seo.css', file)}">
+<link rel="stylesheet" href="{stylesheet_url('servicios-seo.css', file)}">
 <script type="application/ld+json">
 {structured_data}
 </script>
@@ -511,9 +517,13 @@ def link_from_home(language, html):
     html = label_business(html)
     text = LABELS[language]
     html = re.sub(rf"  {BEGIN}.*?{END}\n\n", "", html, count=1, flags=re.DOTALL)
-    stylesheet = '<link rel="stylesheet" href="servicios-seo.css">\n'
-    if stylesheet not in html:
-        html = html.replace("</head>", stylesheet + "</head>", 1)
+    for name in ("servicios-seo.css", "zona-de-trabajo.css"):
+        url = stylesheet_url(name, file)
+        pattern = rf'href="{re.escape(name)}(?:\?v=[a-f0-9]+)?"'
+        html, count = re.subn(pattern, f'href="{url}"', html, count=1)
+        if not count:
+            stylesheet = f'<link rel="stylesheet" href="{url}">\n'
+            html = html.replace("</head>", stylesheet + "</head>", 1)
     marker = '  <section class="real-works page-section" id="obras-reales"'
     if html.count(marker) != 1:
         raise ValueError(f"Cannot add service links to {file}")

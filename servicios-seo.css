@@ -458,3 +458,8 @@
 @media (max-width: 44rem) {
   .service-page__area--coast { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Keep the coverage readable if a tab still has the previous markup. */
+.service-page__area:has(> p[data-coverage-nearby]) {
+  grid-template-columns: minmax(0, 1fr);
+}
