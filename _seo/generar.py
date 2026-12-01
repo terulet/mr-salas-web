@@ -14,7 +14,12 @@ from contenido import BUDGET_GUIDES, PROJECTS, SECOND_HOME_GUIDES, SERVICES
 
 from costa import COAST, COVERAGE, NEARBY, NEARBY_LABEL
 
-SERVICES = {language: {**services, "coast": COAST[language]} for language, services in SERVICES.items()}
+from construccion import CONSTRUCTION
+
+SERVICES = {
+    language: {**services, "coast": COAST[language], "construction": CONSTRUCTION[language]}
+    for language, services in SERVICES.items()
+}
 
 ROOT = Path(__file__).resolve().parent.parent
 DOMAIN = "https://mrsalas.es/"
@@ -32,6 +37,7 @@ PHOTOS = {
     "integral": ("09", 700, 525), "kitchen": ("10", 700, 525),
     "bathroom": ("06", 650, 487), "facade": ("04", 700, 523),
     "terrace": ("02", 700, 525), "coast": ("09", 700, 525),
+    "construction": ("04", 700, 523),
 }
 BEGIN = "<!-- Inicio de enlaces a servicios -->"
 END = "<!-- Fin de enlaces a servicios -->"
