@@ -328,8 +328,15 @@ def service_page(language, key, homepage):
     photo_id, width, height = PHOTOS[key]
     photo = f"images/obras-reales/{photo_id}-mini.webp"
     photo_caption = text.photo
+    image_alt = copy.image_alt
     if key in PROJECTS and key != "integral":
-        case, story = PROJECTS[key].translations[language]
+        project = PROJECTS[key]
+        case, story = project.translations[language]
+        if project.detail_photo:
+            photo = project.thumbnail
+            width = project.thumb_width
+            height = round(width * project.height / project.width)
+            image_alt = case.image_alt
         project_link = relative(story.file, file)
         photo_caption = f'{escape(case.caption)} <a class="project-link" href="{project_link}">{escape(story.link)}</a>'
     phone = fragment(r'href="tel:\+(\d+)" class="brief__call"', homepage)
@@ -372,7 +379,7 @@ def service_page(language, key, homepage):
         coverage = f"""<div class="service-page__coverage">
       {coverage_nearby(language)}
     </div>
-    {coverage_projects(language, file)}"""
+    {coverage_projects(language, file, keys=("construction", "kitchen", "bathroom"))}"""
     content = f"""  <a class="service-page__back" href="{home}#tipos-de-reforma"><span aria-hidden="true">←</span> {text.home}</a>
   <section class="service-page__hero" aria-labelledby="servicio">
     <div class="service-page__lead">
@@ -381,7 +388,7 @@ def service_page(language, key, homepage):
       {actions}
     </div>
     <figure>
-      <img src="{relative(photo, file)}" width="{width}" height="{height}" alt="{escape(copy.image_alt)}" fetchpriority="high">
+      <img src="{relative(photo, file)}" width="{width}" height="{height}" alt="{escape(image_alt)}" fetchpriority="high">
       <figcaption>{photo_caption}</figcaption>
     </figure>
   </section>
@@ -412,7 +419,7 @@ def service_page(language, key, homepage):
   </nav>"""
     return page_frame(
         language, homepage, pages, home, heading=copy.heading, description=copy.summary,
-        photo=photo, image_alt=copy.image_alt, schema=schema, content=content, with_call=with_call,
+        photo=photo, image_alt=image_alt, schema=schema, content=content, with_call=with_call,
     )
 
 
@@ -427,7 +434,6 @@ def project_page(language, key, homepage):
         project, story.file, "(max-width: 44rem) 94vw, (max-width: 78rem) 58vw, 46rem",
         case.image_alt, 'fetchpriority="high"',
     )
-    first_crop, second_crop = project.crops
     phone = fragment(r'href="tel:\+(\d+)" class="brief__call"', homepage)
     whatsapp = f"https://wa.me/{phone}?{urlencode({'text': story.message})}"
     schema = {
@@ -442,19 +448,19 @@ def project_page(language, key, homepage):
     }
     if project.location:
         schema["contentLocation"] = {"@type": "Place", "name": project.location}
-    content = f"""  <a class="service-page__back" href="{home}#obras-reales"><span aria-hidden="true">←</span> {escape(text.works)}</a>
-  <article class="project-story" aria-labelledby="proyecto">
-    <header class="project-story__intro">
-      <h1 id="proyecto">{escape(case.title)}</h1>
-      <p>{escape(case.result)}</p>
-    </header>
-    <figure class="project-story__photo">
-      {image}
-      <figcaption><a class="project-link" href="{original}">{escape(story.photo)} <span aria-hidden="true">↗</span></a></figcaption>
-    </figure>
-    <section class="project-story__details" aria-labelledby="detalles">
-      <h2 id="detalles">{escape(story.details)}</h2>
-      <div class="project-story__views">
+    if project.detail_photo:
+        detail_path, detail_width, detail_height = project.detail_photo
+        detail_src = relative(detail_path, story.file)
+        details = f"""      <div class="project-story">
+        <figure class="project-story__photo">
+          <a href="{detail_src}"><img src="{detail_src}" alt="{escape(story.first_detail)}" width="{detail_width}" height="{detail_height}" loading="lazy" decoding="async"></a>
+          <figcaption>{escape(story.first_detail)}</figcaption>
+        </figure>
+        <p>{escape(story.second_detail)}</p>
+      </div>"""
+    else:
+        first_crop, second_crop = project.crops
+        details = f"""      <div class="project-story__views">
         <figure>
           <div class="project-story__crop project-story__crop--{first_crop}">
             <img src="{original}" alt="" width="{project.width}" height="{project.height}" loading="lazy" decoding="async">
@@ -467,23 +473,46 @@ def project_page(language, key, homepage):
           </div>
           <figcaption>{escape(story.second_detail)}</figcaption>
         </figure>
-      </div>
+      </div>"""
+    actions = f'<a class="action action--main" href="{escape(whatsapp)}">{escape(text.whatsapp)} <span aria-hidden="true">↗</span></a>'
+    coast_link = ""
+    if project.detail_photo:
+        actions = f"""<div class="service-contact">
+        <a class="action action--main" href="tel:+{phone}">{escape(text.call)}</a>
+        <a class="action service-contact__whatsapp" href="{escape(whatsapp)}">{escape(text.whatsapp)}</a>
+      </div>"""
+        coast = relative(service_file(language, "coast"), story.file)
+        coast_link = f'\n    <a class="project-link" href="{coast}">{escape(SERVICES[language]["coast"].heading)}</a>'
+    content = f"""  <a class="service-page__back" href="{home}#obras-reales"><span aria-hidden="true">←</span> {escape(text.works)}</a>
+  <article class="project-story" aria-labelledby="proyecto">
+    <header class="project-story__intro">
+      <h1 id="proyecto">{escape(case.title)}</h1>
+      <p>{escape(case.result)}</p>
+    </header>
+    <figure class="project-story__photo">
+      {image}
+      <figcaption><a class="project-link" href="{original}">{escape(story.photo)} <span aria-hidden="true">↗</span></a></figcaption>
+    </figure>
+    <section class="project-story__details" aria-labelledby="detalles">
+      <h2 id="detalles">{escape(story.details)}</h2>
+{details}
     </section>
     <section class="service-page__area project-story__contact" aria-labelledby="consulta">
       <div>
         <h2 id="consulta">{escape(story.cta)}</h2>
         <p>{escape(case.approach)}</p>
       </div>
-      <a class="action action--main" href="{escape(whatsapp)}">{escape(text.whatsapp)} <span aria-hidden="true">↗</span></a>
+      {actions}
     </section>
   </article>
   <nav class="project-story__links" aria-label="{escape(text.other)}">
-    <a class="project-link" href="{service}">{escape(SERVICES[language][key].heading)}</a>
+    <a class="project-link" href="{service}">{escape(SERVICES[language][key].heading)}</a>{coast_link}
     <a class="project-link" href="{home}#obras-reales">{escape(text.works)}</a>
   </nav>"""
     return page_frame(
         language, homepage, PROJECT_FILES[key], home, heading=case.title, description=case.result,
         photo=project.original, image_alt=case.image_alt, schema=schema, content=content,
+        with_call=bool(project.detail_photo),
     )
 
 
@@ -517,9 +546,9 @@ def coverage_nearby(language):
             f'{escape(NEARBY_LABEL[language])} <strong>{escape(places)}</strong>.</p>')
 
 
-def coverage_projects(language, source):
+def coverage_projects(language, source, keys=("kitchen", "bathroom")):
     links = []
-    for key in ("kitchen", "bathroom"):
+    for key in keys:
         project = PROJECTS[key]
         case, story = project.translations[language]
         href = relative(story.file, source)
@@ -557,7 +586,8 @@ def link_from_home(language, html):
   {END}
 
 """
-    for project in PROJECTS.values():
+    for key in ("integral", "kitchen", "bathroom"):
+        project = PROJECTS[key]
         _, story = project.translations[language]
         project_link = f'href="{story.file}"'
         if project_link in html:
