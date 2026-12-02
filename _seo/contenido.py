@@ -735,102 +735,101 @@ BATHROOM_PROJECT = {
 HOUSE_2026 = {
     "es": (
         CompletedWork(
-            "Vivienda de obra nueva terminada en 2026",
-            "Manolo Rodríguez y el equipo de M.R. Salas construyeron esta vivienda en 2026. La vista general muestra los volúmenes blancos de la planta alta, el revestimiento oscuro de la planta baja y la terraza con barandilla de vidrio.",
+            "Vivienda de obra nueva en Roses (2026)",
+            "Manolo Rodríguez y el equipo de M.R. Salas construyeron esta vivienda en Roses, en la Costa Brava, en 2026. Se encargaron de toda la obra, desde los cimientos hasta la entrega.",
             "Cuéntale a Manolo dónde quieres construir y en qué punto está el proyecto.",
             "Vista general de la vivienda de dos plantas, con fachada blanca, revestimiento oscuro y barandilla de vidrio",
             "Vista general de la vivienda terminada en 2026.",
         ),
         ProjectStory(
             "proyectos/vivienda-obra-nueva-2026.html", "Ver la vivienda de obra nueva de 2026", "Ampliar foto",
-            "Fachada y entrada", "Vista frontal de la fachada y la entrada desde la calle",
-            "Desde la calle se distinguen los huecos de las ventanas, la entrada retranqueada y el acabado oscuro que enmarca el acceso y el garaje.",
+            "Estructura y aislamiento", "Vista frontal de la fachada y la entrada desde la calle",
+            "La estructura moderna da forma a los volúmenes blancos de la planta alta y a la terraza con barandilla de vidrio. El equipo cuidó el aislamiento de la vivienda para mejorar el confort interior.",
             "¿Tienes un proyecto de obra nueva?",
             "Hola, Manolo. He visto la vivienda de 2026 en tu web y quiero consultar una obra nueva. El proyecto está en ",
         ),
     ),
     "ca": (
         CompletedWork(
-            "Habitatge d’obra nova acabat el 2026",
-            "Manolo Rodríguez i l’equip de M.R. Salas van construir aquest habitatge el 2026. La vista general mostra els volums blancs de la planta superior, el revestiment fosc de la planta baixa i la terrassa amb barana de vidre.",
+            "Habitatge d’obra nova a Roses (2026)",
+            "Manolo Rodríguez i l’equip de M.R. Salas van construir aquest habitatge a Roses, a la Costa Brava, el 2026. Es van encarregar de tota l’obra, des dels fonaments fins al lliurament.",
             "Explica a en Manolo on vols construir i en quin punt es troba el projecte.",
             "Vista general de l’habitatge de dues plantes, amb façana blanca, revestiment fosc i barana de vidre",
             "Vista general de l’habitatge acabat el 2026.",
         ),
         ProjectStory(
             "ca/projectes/habitatge-obra-nova-2026.html", "Veure l’habitatge d’obra nova del 2026", "Amplia la foto",
-            "Façana i entrada", "Vista frontal de la façana i l’entrada des del carrer",
-            "Des del carrer es distingeixen les obertures de les finestres, l’entrada reculada i el revestiment fosc que emmarca l’accés i el garatge.",
+            "Estructura i aïllament", "Vista frontal de la façana i l’entrada des del carrer",
+            "L’estructura moderna dona forma als volums blancs de la planta superior i a la terrassa amb barana de vidre. L’equip va cuidar l’aïllament de l’habitatge per millorar-ne el confort interior.",
             "Tens un projecte d’obra nova?",
             "Hola, Manolo. He vist l’habitatge del 2026 al teu web i voldria consultar-te una obra nova. El projecte és a ",
         ),
     ),
     "fr": (
         CompletedWork(
-            "Maison neuve achevée en 2026",
-            "Manolo Rodríguez et l’équipe de M.R. Salas ont construit cette maison en 2026. La vue d’ensemble montre les volumes blancs de l’étage, le revêtement sombre du rez-de-chaussée et la terrasse avec son garde-corps en verre.",
+            "Maison neuve à Roses (2026)",
+            "Manolo Rodríguez et l’équipe de M.R. Salas ont construit cette maison à Roses, sur la Costa Brava, en 2026. Ils ont réalisé l’ensemble des travaux, des fondations à la livraison.",
             "Indiquez à Manolo où vous souhaitez construire et où en est votre projet.",
             "Vue d’ensemble de la maison à deux niveaux, avec façade blanche, revêtement sombre et garde-corps en verre",
             "Vue d’ensemble de la maison achevée en 2026.",
         ),
         ProjectStory(
             "fr/realisations/maison-neuve-2026.html", "Voir la maison neuve de 2026", "Agrandir la photo",
-            "Façade et entrée", "Vue de face de la façade et de l’entrée depuis la rue",
-            "Depuis la rue, on distingue les ouvertures des fenêtres, l’entrée en retrait et le revêtement sombre autour de l’accès et du garage.",
+            "Structure et isolation", "Vue de face de la façade et de l’entrée depuis la rue",
+            "La structure moderne dessine les volumes blancs de l’étage et la terrasse avec son garde-corps vitré. L’équipe a soigné l’isolation de la maison pour améliorer le confort intérieur.",
             "Vous avez un projet de construction ?",
             "Bonjour Manolo. J’ai vu la maison de 2026 sur votre site et je souhaite vous parler d’une construction neuve. Le projet se situe à ",
         ),
     ),
     "en": (
         CompletedWork(
-            "New-build home completed in 2026",
-            "Manolo Rodríguez and the M.R. Salas team built this home in 2026. The wide view shows the white upper storey, dark ground-floor cladding and terrace with a glass balustrade.",
+            "New-build home in Roses (2026)",
+            "Manolo Rodríguez and the M.R. Salas team built this home in Roses on the Costa Brava in 2026. They carried out the entire build, from foundations to handover.",
             "Tell Manolo where you want to build and what stage your project has reached.",
             "Wide view of the two-storey home, with white walls, dark cladding and a glass balustrade",
             "Wide view of the home completed in 2026.",
         ),
         ProjectStory(
             "en/projects/new-build-home-2026.html", "View the 2026 new-build home", "Enlarge photo",
-            "Façade and entrance", "Street-level view of the front façade and entrance",
-            "From the street you can see the window openings, the recessed entrance and the dark cladding around the entrance and garage.",
+            "Structure and insulation", "Street-level view of the front façade and entrance",
+            "The modern structure shapes the white upper-storey volumes and the terrace with its glass balustrade. The team paid particular attention to insulation to improve indoor comfort.",
             "Planning a new build?",
             "Hi Manolo. I saw the 2026 home on your website and would like to ask about a new build. The project is in ",
         ),
     ),
     "de": (
         CompletedWork(
-            "2026 fertiggestellter Wohnhausneubau",
-            "Manolo Rodríguez und das Team von M.R. Salas haben dieses Wohnhaus 2026 gebaut. Die Gesamtansicht zeigt die weißen Baukörper im Obergeschoss, die dunkle Verkleidung im Erdgeschoss und die Terrasse mit Glasgeländer.",
+            "Wohnhausneubau in Roses (2026)",
+            "Manolo Rodríguez und das Team von M.R. Salas haben dieses Wohnhaus 2026 in Roses an der Costa Brava gebaut. Sie führten den gesamten Bau aus, vom Fundament bis zur Übergabe.",
             "Sagen Sie Manolo, wo Sie bauen möchten und wie weit Ihr Vorhaben geplant ist.",
             "Gesamtansicht des zweigeschossigen Hauses mit weißer Fassade, dunkler Verkleidung und Glasgeländer",
             "Gesamtansicht des 2026 fertiggestellten Hauses.",
         ),
         ProjectStory(
             "de/projekte/wohnhaus-neubau-2026.html", "Den Neubau von 2026 ansehen", "Foto vergrößern",
-            "Fassade und Eingang", "Frontalansicht der Fassade und des Eingangs von der Straße aus",
-            "Von der Straße aus sind die Fensteröffnungen, der zurückgesetzte Eingang und die dunkle Verkleidung um Eingang und Garage zu erkennen.",
+            "Tragwerk und Wärmedämmung", "Frontalansicht der Fassade und des Eingangs von der Straße aus",
+            "Das moderne Tragwerk prägt die weißen Baukörper im Obergeschoss und die Terrasse mit Glasgeländer. Das Team achtete besonders auf die Dämmung, um den Wohnkomfort zu verbessern.",
             "Planen Sie einen Neubau?",
             "Hallo Manolo, ich habe das Wohnhaus von 2026 auf Ihrer Website gesehen und möchte einen Neubau besprechen. Das Projekt ist in ",
         ),
     ),
     "nl": (
         CompletedWork(
-            "Nieuwbouwwoning opgeleverd in 2026",
-            "Manolo Rodríguez en het team van M.R. Salas bouwden deze woning in 2026. Op de overzichtsfoto zie je de witte volumes op de bovenverdieping, de donkere gevelbekleding beneden en het terras met glazen balustrade.",
+            "Nieuwbouwwoning in Roses (2026)",
+            "Manolo Rodríguez en het team van M.R. Salas bouwden deze woning in 2026 in Roses aan de Costa Brava. Ze voerden de volledige bouw uit, van de fundering tot de oplevering.",
             "Vertel Manolo waar je wilt bouwen en hoe ver je bent met de plannen.",
             "Overzicht van de woning met twee verdiepingen, een witte gevel, donkere bekleding en een glazen balustrade",
             "Overzicht van de woning die in 2026 is opgeleverd.",
         ),
         ProjectStory(
             "nl/projecten/nieuwbouwwoning-2026.html", "Bekijk de nieuwbouwwoning uit 2026", "Foto vergroten",
-            "Gevel en entree", "Vooraanzicht van de gevel en de entree vanaf de straat",
-            "Vanaf de straat zie je de raamopeningen, de terugliggende entree en de donkere bekleding rond de ingang en garage.",
+            "Constructie en isolatie", "Vooraanzicht van de gevel en de entree vanaf de straat",
+            "De moderne constructie bepaalt de vorm van de witte bouwvolumes op de bovenverdieping en van het terras met glazen balustrade. Het team besteedde veel aandacht aan isolatie om het wooncomfort te verbeteren.",
             "Heb je plannen voor nieuwbouw?",
             "Hallo Manolo, ik zag de woning uit 2026 op je website en wil graag nieuwbouw bespreken. Het project ligt in ",
         ),
     ),
 }
-
 
 PROJECTS = {
     "integral": Project("09", 1600, 1200, 700, ("fireplace", "beams"), {
@@ -839,7 +838,7 @@ PROJECTS = {
     "kitchen": Project("10", 1920, 1440, 700, ("worktop", "peninsula"), KITCHEN_PROJECT, "Roses"),
     "bathroom": Project("06", 650, 487, 650, ("vanity", "shower"), BATHROOM_PROJECT, "Roses"),
     "construction": Project(
-        "vivienda-2026", 1600, 1200, 760, None, HOUSE_2026,
+        "vivienda-2026", 1600, 1200, 760, None, HOUSE_2026, "Roses, Costa Brava",
         detail_photo=("images/obras-reales/vivienda-2026-fachada.webp", 1080, 1440),
     ),
 }
