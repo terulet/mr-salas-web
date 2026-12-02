@@ -25,6 +25,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DOMAIN = "https://mrsalas.es/"
 BUSINESS_ID = f"{DOMAIN}#empresa"
 BUSINESS_NAME = "Construcciones y Reformas M.R. Salas"
+SERVICES_WITH_CALL = {"construction", "integral", "kitchen", "bathroom"}
 LANGUAGES = {
     "es": "Español", "ca": "Català", "fr": "Français",
     "en": "English", "de": "Deutsch", "nl": "Nederlands",
@@ -60,6 +61,7 @@ class Labels:
     other: str
     photo: str
     whatsapp: str
+    call: str
     message: str
 
 
@@ -70,7 +72,7 @@ LABELS = {
         scope="Qué revisamos en la primera visita",
         areas="Trabajamos desde Roses. Si tu vivienda está en otro municipio de la provincia de Girona, indica dónde está para confirmar el desplazamiento.",
         other="Otras reformas", photo="Foto de la galería de obras reales",
-        whatsapp="Consultar por WhatsApp",
+        whatsapp="Consultar por WhatsApp", call="Llamar a Manolo",
         message="Hola, Manolo. Me interesa el servicio de {service}. La vivienda está en ",
     ),
     "ca": Labels(
@@ -79,7 +81,7 @@ LABELS = {
         scope="Què revisem a la primera visita",
         areas="Treballem des de Roses. Si l’habitatge és en un altre municipi de la província de Girona, digues-nos on és per confirmar el desplaçament.",
         other="Altres reformes", photo="Foto de la galeria d’obres reals",
-        whatsapp="Consulta per WhatsApp",
+        whatsapp="Consulta per WhatsApp", call="Truca a en Manolo",
         message="Hola, Manolo. M’interessa el servei de {service}. L’habitatge és a ",
     ),
     "fr": Labels(
@@ -88,7 +90,7 @@ LABELS = {
         scope="Ce que nous vérifions lors de la première visite",
         areas="Nous travaillons depuis Roses. Si votre logement se trouve dans une autre commune de la province de Gérone, indiquez-la pour confirmer le déplacement.",
         other="Autres travaux de rénovation", photo="Photo issue de notre galerie de réalisations",
-        whatsapp="Écrire sur WhatsApp",
+        whatsapp="Écrire sur WhatsApp", call="Appeler Manolo",
         message="Bonjour Manolo. Je m’intéresse à votre service de {service}. Le logement se trouve à ",
     ),
     "en": Labels(
@@ -97,7 +99,7 @@ LABELS = {
         scope="What we check at the first visit",
         areas="We work from Roses. If your property is in another town in Girona province, tell us where it is so we can confirm whether we can travel there.",
         other="Other renovation services", photo="Photo from our completed projects",
-        whatsapp="Ask on WhatsApp",
+        whatsapp="Ask on WhatsApp", call="Call Manolo",
         message="Hi Manolo. I’d like to ask about {service}. The property is in ",
     ),
     "de": Labels(
@@ -106,7 +108,7 @@ LABELS = {
         scope="Was wir beim ersten Termin prüfen",
         areas="Wir arbeiten von Roses aus. Liegt Ihre Immobilie in einem anderen Ort in der Provinz Girona? Nennen Sie uns den Ort, damit wir die Anfahrt klären können.",
         other="Weitere Renovierungsleistungen", photo="Foto aus unserer Projektgalerie",
-        whatsapp="Per WhatsApp anfragen",
+        whatsapp="Per WhatsApp anfragen", call="Manolo anrufen",
         message="Hallo Manolo, ich interessiere mich für {service}. Die Immobilie befindet sich in ",
     ),
     "nl": Labels(
@@ -115,7 +117,7 @@ LABELS = {
         scope="Wat we tijdens het eerste bezoek bekijken",
         areas="Wij werken vanuit Roses. Staat je woning ergens anders in de provincie Girona? Geef de plaats door, dan bevestigen we of we langs kunnen komen.",
         other="Andere renovatiediensten", photo="Foto uit onze projectgalerij",
-        whatsapp="Vraag het via WhatsApp",
+        whatsapp="Vraag het via WhatsApp", call="Bel Manolo",
         message="Hallo Manolo, ik wil graag meer weten over {service}. De woning staat in ",
     ),
 }
@@ -224,7 +226,8 @@ def second_home_section(language, phone):
   </section>"""
 
 
-def page_frame(language, homepage, pages, home, *, heading, description, photo, image_alt, schema, content):
+def page_frame(language, homepage, pages, home, *, heading, description, photo, image_alt,
+               schema, content, with_call=False):
     text = LABELS[language]
     file = pages[language]
     url = DOMAIN + file
@@ -240,6 +243,10 @@ def page_frame(language, homepage, pages, home, *, heading, description, photo, 
         current = ' aria-current="page"' if lang == language else ""
         locale_options.append(f'          <li><a href="{switch}" lang="{lang}" hreflang="{lang}"{current}>{name}</a></li>')
     options = "\n".join(locale_options)
+    contact_style = ""
+    if with_call:
+        href = stylesheet_url("servicios-contacto.css", file)
+        contact_style = f'<link rel="stylesheet" href="{href}">\n'
     structured_data = json.dumps(schema, ensure_ascii=False, indent=2).replace("<", "\\u003c")
     return f"""<!doctype html>
 <html lang="{language}">
@@ -267,7 +274,7 @@ def page_frame(language, homepage, pages, home, *, heading, description, photo, 
 <link rel="stylesheet" href="{relative('style.css', file)}">
 <link rel="stylesheet" href="{relative('idiomas.css', file)}">
 <link rel="stylesheet" href="{stylesheet_url('servicios-seo.css', file)}">
-<script type="application/ld+json">
+{contact_style}<script type="application/ld+json">
 {structured_data}
 </script>
 </head>
@@ -329,6 +336,13 @@ def service_page(language, key, homepage):
     service_name = copy.nav if language == "de" else copy.nav[0].lower() + copy.nav[1:]
     message = text.message.format(service=service_name)
     whatsapp = f"https://wa.me/{phone}?{urlencode({'text': message})}"
+    with_call = key in SERVICES_WITH_CALL
+    actions = f'<a class="action action--main" href="{escape(whatsapp)}">{escape(text.whatsapp)}</a>'
+    if with_call:
+        actions = f"""<div class="service-contact">
+        <a class="action action--main" href="tel:+{phone}">{escape(text.call)}</a>
+        <a class="action service-contact__whatsapp" href="{escape(whatsapp)}">{escape(text.whatsapp)}</a>
+      </div>"""
     work = integral_work(language, file, whatsapp) if key == "integral" else ""
     second_home = second_home_section(language, phone) if key == "integral" else ""
     budget = budget_section(language, key, whatsapp) if key in BUDGET_GUIDES[language] else ""
@@ -364,7 +378,7 @@ def service_page(language, key, homepage):
     <div class="service-page__lead">
       <h1 id="servicio">{escape(copy.heading)}</h1>
       <p>{escape(copy.summary)}</p>
-      <a class="action action--main" href="{escape(whatsapp)}">{text.whatsapp}</a>
+      {actions}
     </div>
     <figure>
       <img src="{relative(photo, file)}" width="{width}" height="{height}" alt="{escape(copy.image_alt)}" fetchpriority="high">
@@ -398,7 +412,7 @@ def service_page(language, key, homepage):
   </nav>"""
     return page_frame(
         language, homepage, pages, home, heading=copy.heading, description=copy.summary,
-        photo=photo, image_alt=copy.image_alt, schema=schema, content=content,
+        photo=photo, image_alt=copy.image_alt, schema=schema, content=content, with_call=with_call,
     )
 
 

@@ -1,0 +1,21 @@
+.service-contact {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .65rem;
+  max-width: 28rem;
+}
+
+.service-contact .action {
+  padding-inline: .5rem;
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.service-contact__whatsapp {
+  background: var(--paper);
+  border-color: var(--ocre);
+}
+
+.service-contact__whatsapp:hover {
+  background: var(--sand);
+}
