@@ -350,7 +350,11 @@ def service_page(language, key, homepage):
         <a class="action action--main" href="tel:+{phone}">{escape(text.call)}</a>
         <a class="action service-contact__whatsapp" href="{escape(whatsapp)}">{escape(text.whatsapp)}</a>
       </div>"""
-    work = integral_work(language, file, whatsapp) if key == "integral" else ""
+    work = ""
+    if key == "integral":
+        work = integral_work(language, file, whatsapp)
+        examples = coverage_projects(language, file)
+        work = work.replace("\n  </section>", f"\n    {examples}\n  </section>", 1)
     second_home = second_home_section(language, phone) if key == "integral" else ""
     budget = budget_section(language, key, whatsapp) if key in BUDGET_GUIDES[language] else ""
     scope = "\n".join(f"        <li>{escape(point)}</li>" for point in copy.points)
