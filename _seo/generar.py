@@ -14,7 +14,7 @@ from contenido import BUDGET_GUIDES, PROJECTS, SECOND_HOME_GUIDES, SERVICES
 
 from costa import COAST, COVERAGE, NEARBY, NEARBY_LABEL
 
-from construccion import CONSTRUCTION
+from construccion import CONSTRUCTION, NEW_BUILD
 
 SERVICES = {
     language: {**services, "coast": COAST[language], "construction": CONSTRUCTION[language]}
@@ -338,7 +338,20 @@ def service_page(language, key, homepage):
             height = round(width * project.height / project.width)
             image_alt = case.image_alt
         project_link = relative(story.file, file)
-        photo_caption = f'{escape(case.caption)} <a class="project-link" href="{project_link}">{escape(story.link)}</a>'
+        photo_caption = escape(case.caption)
+        if key != "construction":
+            photo_caption += f' <a class="project-link" href="{project_link}">{escape(story.link)}</a>'
+    new_build = ""
+    if key == "construction":
+        heading, detail = NEW_BUILD[language]
+        new_build = f"""
+  <section class="service-page__scope" aria-labelledby="obra-nueva">
+    <h2 id="obra-nueva">{escape(heading)}</h2>
+    <div>
+      <p>{escape(detail)}</p>
+      <p><a class="project-link" href="{project_link}">{escape(story.link)}</a></p>
+    </div>
+  </section>"""
     phone = fragment(r'href="tel:\+(\d+)" class="brief__call"', homepage)
     service_name = copy.nav if language == "de" else copy.nav[0].lower() + copy.nav[1:]
     message = text.message.format(service=service_name)
@@ -395,7 +408,7 @@ def service_page(language, key, homepage):
       <img src="{relative(photo, file)}" width="{width}" height="{height}" alt="{escape(image_alt)}" fetchpriority="high">
       <figcaption>{photo_caption}</figcaption>
     </figure>
-  </section>
+  </section>{new_build}
   <section class="service-page__scope" aria-labelledby="revision">
     <h2 id="revision">{text.scope}</h2>
     <div>

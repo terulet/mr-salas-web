@@ -5,7 +5,7 @@ from contenido import Service
 CONSTRUCTION = {
     "es": Service(
         "albanileria-construccion-roses", "Albañilería y construcción", "Albañilería y trabajos de construcción en Roses",
-        "¿Buscas un albañil o paleta en Roses? Manolo Rodríguez y el equipo de M.R. Salas hacen trabajos de construcción, reparación y reforma en casas y pisos.",
+        "En M.R. Salas construimos viviendas de obra nueva en Roses y hacemos trabajos de albañilería, reparación y reforma en casas y pisos.",
         (
             "Reparamos zonas deterioradas de paredes y revestimientos. Si hay fisuras, humedad o revoco suelto, miramos qué está causando el daño antes de definir la reparación.",
             "En cocinas y baños hacemos los trabajos de albañilería de la reforma, como preparar paredes y suelos, colocar revestimientos y rematar los encuentros.",
@@ -17,7 +17,7 @@ CONSTRUCTION = {
     ),
     "ca": Service(
         "paleta-construccio-roses", "Paleta i construcció", "Treballs de paleta i construcció a Roses",
-        "Busques un paleta a Roses? En Manolo Rodríguez i l’equip de M.R. Salas fan treballs de construcció, reparació i reforma de cases i pisos.",
+        "A M.R. Salas construïm habitatges d’obra nova a Roses i fem feines de paleta, reparació i reforma de cases i pisos.",
         (
             "Reparem zones malmeses de parets i revestiments. Si hi ha esquerdes, humitat o arrebossat desprès, primer en revisem l’origen.",
             "En cuines i banys fem els treballs de paleta de la reforma, com preparar parets i terres, col·locar revestiments i resoldre els remats.",
@@ -29,7 +29,7 @@ CONSTRUCTION = {
     ),
     "fr": Service(
         "maconnerie-construction-roses", "Maçonnerie et construction", "Travaux de maçonnerie et de construction à Roses",
-        "Vous cherchez un maçon à Roses, en Espagne ? Manolo Rodríguez et son équipe réalisent des travaux de réparation, de maçonnerie et de rénovation de maisons et d’appartements.",
+        "M.R. Salas construit des maisons neuves à Roses et réalise des travaux de maçonnerie, de réparation et de rénovation.",
         (
             "Nous réparons les murs et revêtements abîmés. En cas de fissures, d’humidité ou d’enduit décollé, nous cherchons d’abord la cause.",
             "Pour les cuisines et salles de bains, nous préparons les murs et sols et posons les revêtements avec leurs finitions.",
@@ -41,7 +41,7 @@ CONSTRUCTION = {
     ),
     "en": Service(
         "masonry-building-work-roses", "Masonry and building work", "Masonry and building work in Roses",
-        "Looking for a builder in Roses, Spain? Manolo Rodríguez and the M.R. Salas team carry out masonry, repairs and renovation work in houses and flats.",
+        "M.R. Salas builds new homes in Roses, Spain, and carries out masonry, repairs and renovation work in houses and flats.",
         (
             "We repair damaged walls and finishes, looking at what caused cracks, damp or loose render before proposing a repair.",
             "During kitchen and bathroom renovations, we prepare walls and floors, fit wall and floor coverings and finish the junctions.",
@@ -53,7 +53,7 @@ CONSTRUCTION = {
     ),
     "de": Service(
         "maurer-bauarbeiten-roses", "Maurer- und Bauarbeiten", "Maurer- und Bauarbeiten in Roses",
-        "Sie suchen einen Maurer in Roses, Spanien? Manolo Rodríguez und das Team von M.R. Salas übernehmen Maurerarbeiten, Reparaturen und Renovierungen in Häusern und Wohnungen.",
+        "M.R. Salas baut neue Wohnhäuser in Roses, Spanien, und übernimmt Maurerarbeiten, Reparaturen und Sanierungen.",
         (
             "Wir reparieren beschädigte Wände und Oberflächen. Bei Rissen, Feuchtigkeit oder losem Putz prüfen wir zuerst die Ursache.",
             "Bei Küchen- und Badsanierungen bereiten wir Wände und Böden vor, verlegen Beläge und arbeiten die Anschlüsse aus.",
@@ -65,7 +65,7 @@ CONSTRUCTION = {
     ),
     "nl": Service(
         "metselwerk-bouwwerkzaamheden-roses", "Metselwerk en bouwwerkzaamheden", "Metselwerk en bouwwerkzaamheden in Roses",
-        "Zoekt u een metselaar of aannemer in Roses, Spanje? Manolo Rodríguez en het team van M.R. Salas voeren metselwerk, reparaties en renovaties uit in huizen en appartementen.",
+        "M.R. Salas bouwt nieuwe woningen in Roses, Spanje, en verzorgt metselwerk, reparaties en renovaties aan huizen en appartementen.",
         (
             "We herstellen beschadigde muren en afwerkingen. Bij scheuren, vocht of los pleisterwerk zoeken we eerst naar de oorzaak.",
             "Bij keuken- en badkamerrenovaties bereiden we wanden en vloeren voor en verzorgen we de bekleding en afwerking.",
@@ -74,5 +74,33 @@ CONSTRUCTION = {
         "Kan ik ook klein metselwerk aanvragen?",
         "Ja. Vertel ons waar de woning ligt en wat er moet gebeuren. Met foto’s en globale maten kunnen we het bezoek en de offerte voorbereiden.",
         "Stenen gevel in de projectgalerij van M.R. Salas",
+    ),
+}
+
+
+NEW_BUILD = {
+    "es": (
+        "Construcción de viviendas de obra nueva en Roses",
+        "Manolo Rodríguez y su equipo construyeron esta vivienda en Roses, Costa Brava, en 2026. Se encargaron de toda la obra, desde los cimientos hasta la entrega, incluidos la estructura y el aislamiento.",
+    ),
+    "ca": (
+        "Construcció d’habitatges d’obra nova a Roses",
+        "En Manolo Rodríguez i el seu equip van construir aquest habitatge a Roses, a la Costa Brava, el 2026. Van fer tota l’obra, des dels fonaments fins al lliurament, incloent-hi l’estructura i l’aïllament.",
+    ),
+    "fr": (
+        "Construction de maisons neuves à Roses",
+        "Manolo Rodríguez et son équipe ont construit cette maison à Roses, sur la Costa Brava, en 2026. Ils ont réalisé tous les travaux, des fondations à la livraison, y compris la structure et l’isolation.",
+    ),
+    "en": (
+        "Building new homes in Roses",
+        "Manolo Rodríguez and his team built this home in Roses on the Costa Brava in 2026. They carried out the entire build, from foundations to handover, including the structure and insulation.",
+    ),
+    "de": (
+        "Wohnhausneubau in Roses",
+        "Manolo Rodríguez und sein Team bauten dieses Wohnhaus 2026 in Roses an der Costa Brava. Sie führten den Bau vom Fundament bis zur Übergabe aus, einschließlich Tragwerk und Wärmedämmung.",
+    ),
+    "nl": (
+        "Nieuwbouwwoningen in Roses",
+        "Manolo Rodríguez en zijn team bouwden deze woning in 2026 in Roses aan de Costa Brava. Ze voerden de hele bouw uit, van de fundering tot de oplevering, inclusief de constructie en isolatie.",
     ),
 }
