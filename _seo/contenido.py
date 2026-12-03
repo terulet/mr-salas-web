@@ -430,6 +430,7 @@ class CompletedWork:
     image_alt: str
     caption: str
     cta: str = ""
+    meta_description: str = ""
 
 
 INTEGRAL_WORK = {
@@ -740,6 +741,7 @@ HOUSE_2026 = {
             "Cuéntale a Manolo dónde quieres construir y en qué punto está el proyecto.",
             "Vista general de la vivienda de dos plantas, con fachada blanca, revestimiento oscuro y barandilla de vidrio",
             "Vista general de la vivienda terminada en 2026.",
+            meta_description="Vivienda de obra nueva en Roses, Costa Brava, terminada en 2026. M.R. Salas se encargó de toda la obra, desde los cimientos hasta la entrega.",
         ),
         ProjectStory(
             "proyectos/vivienda-obra-nueva-2026.html", "Ver la vivienda de obra nueva de 2026", "Ampliar foto",
@@ -756,6 +758,7 @@ HOUSE_2026 = {
             "Explica a en Manolo on vols construir i en quin punt es troba el projecte.",
             "Vista general de l’habitatge de dues plantes, amb façana blanca, revestiment fosc i barana de vidre",
             "Vista general de l’habitatge acabat el 2026.",
+            meta_description="Habitatge d’obra nova a Roses, a la Costa Brava, acabat el 2026. M.R. Salas va executar tota l’obra, des dels fonaments fins al lliurament.",
         ),
         ProjectStory(
             "ca/projectes/habitatge-obra-nova-2026.html", "Veure l’habitatge d’obra nova del 2026", "Amplia la foto",
@@ -772,6 +775,7 @@ HOUSE_2026 = {
             "Indiquez à Manolo où vous souhaitez construire et où en est votre projet.",
             "Vue d’ensemble de la maison à deux niveaux, avec façade blanche, revêtement sombre et garde-corps en verre",
             "Vue d’ensemble de la maison achevée en 2026.",
+            meta_description="Maison neuve à Roses, sur la Costa Brava, achevée en 2026. M.R. Salas a réalisé tous les travaux, des fondations à la livraison.",
         ),
         ProjectStory(
             "fr/realisations/maison-neuve-2026.html", "Voir la maison neuve de 2026", "Agrandir la photo",
@@ -804,6 +808,7 @@ HOUSE_2026 = {
             "Sagen Sie Manolo, wo Sie bauen möchten und wie weit Ihr Vorhaben geplant ist.",
             "Gesamtansicht des zweigeschossigen Hauses mit weißer Fassade, dunkler Verkleidung und Glasgeländer",
             "Gesamtansicht des 2026 fertiggestellten Hauses.",
+            meta_description="Wohnhausneubau in Roses an der Costa Brava, 2026 fertiggestellt. M.R. Salas übernahm den gesamten Bau vom Fundament bis zur Übergabe.",
         ),
         ProjectStory(
             "de/projekte/wohnhaus-neubau-2026.html", "Den Neubau von 2026 ansehen", "Foto vergrößern",
@@ -820,6 +825,7 @@ HOUSE_2026 = {
             "Vertel Manolo waar je wilt bouwen en hoe ver je bent met de plannen.",
             "Overzicht van de woning met twee verdiepingen, een witte gevel, donkere bekleding en een glazen balustrade",
             "Overzicht van de woning die in 2026 is opgeleverd.",
+            meta_description="Nieuwbouwwoning in Roses aan de Costa Brava, opgeleverd in 2026. M.R. Salas verzorgde de hele bouw, van de fundering tot de oplevering.",
         ),
         ProjectStory(
             "nl/projecten/nieuwbouwwoning-2026.html", "Bekijk de nieuwbouwwoning uit 2026", "Foto vergroten",

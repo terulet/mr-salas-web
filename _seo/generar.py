@@ -227,7 +227,7 @@ def second_home_section(language, phone):
 
 
 def page_frame(language, homepage, pages, home, *, heading, description, photo, image_alt,
-               schema, content, with_call=False):
+               schema, content, with_call=False, meta_description=""):
     text = LABELS[language]
     file = pages[language]
     url = DOMAIN + file
@@ -254,7 +254,7 @@ def page_frame(language, homepage, pages, home, *, heading, description, photo, 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(title)}</title>
-<meta name="description" content="{escape(description)}">
+<meta name="description" content="{escape(meta_description or description)}">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#182b3e">
 <link rel="canonical" href="{url}">
@@ -512,7 +512,7 @@ def project_page(language, key, homepage):
     return page_frame(
         language, homepage, PROJECT_FILES[key], home, heading=case.title, description=case.result,
         photo=project.original, image_alt=case.image_alt, schema=schema, content=content,
-        with_call=bool(project.detail_photo),
+        with_call=bool(project.detail_photo), meta_description=case.meta_description,
     )
 
 
