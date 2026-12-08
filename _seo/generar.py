@@ -153,7 +153,8 @@ def service_links(language, source, current=None):
     for key, service in SERVICES[language].items():
         if key != current:
             href = relative(service_file(language, key), source)
-            result.append(f'      <li><a href="{href}">{escape(service.nav)} <span aria-hidden="true">↗</span></a></li>')
+            label = escape(service.link_label or service.nav)
+            result.append(f'      <li><a href="{href}">{label} <span aria-hidden="true">↗</span></a></li>')
     return "\n".join(result)
 
 

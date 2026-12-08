@@ -14,22 +14,24 @@ class Service:
     question: str
     answer: str
     image_alt: str
+    link_label: str = ""
 
 
 SERVICES = {
     "es": {
         "integral": Service(
             slug="reformas-integrales-roses", nav="Reformas integrales",
-            heading="Reformas integrales en Roses",
-            summary="Reforma tu piso, casa o segunda residencia en Roses con Manolo Rodríguez. Antes de empezar, vemos qué conservar, qué reparar y qué merece cambiar.",
+            heading="Reformas en Roses para casas y pisos",
+            summary="Reformas integrales de casas, pisos y segundas residencias en Roses. Visitamos la vivienda para valorar la distribución, las instalaciones y los acabados.",
             points=(
-                "Revisamos cómo usas la vivienda y qué estancias necesitan una nueva distribución, más almacenamiento o mejores acabados.",
+                "Vemos contigo qué distribución, almacenamiento y acabados necesita la vivienda. Si la reforma incluye cocina y baño, valoramos cómo encajan en el conjunto.",
                 "Decidimos qué instalaciones se pueden conservar y qué conviene renovar antes de cerrar paredes y suelos.",
                 "Si la vivienda se usa por temporadas, hablamos de cuándo podrás acceder a ella y qué partes de la obra conviene hacer juntas.",
             ),
             question="¿Puedo reformar el piso por fases?",
             answer="Lo hablamos en la primera visita. Empezar por una estancia tiene sentido si se puede separar del resto. Si varios espacios comparten instalaciones o pavimento, conviene valorar esas dependencias antes de decidir el orden.",
             image_alt="Salón con chimenea de una vivienda en la galería de M.R. Salas",
+            link_label="Reformas en Roses",
         ),
         "kitchen": Service(
             slug="reforma-cocinas-roses", nav="Reforma de cocinas",
