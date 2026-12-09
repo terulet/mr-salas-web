@@ -522,6 +522,10 @@ def project_page(language, key, homepage):
       {actions}
     </section>
   </article>
+  <section class="service-directory" aria-labelledby="otras-obras">
+    <h2 id="otras-obras">{escape(text.works)}</h2>
+    {coverage_projects(language, story.file, keys=tuple(project_key for project_key in ("integral", "kitchen", "bathroom", "construction") if project_key != key))}
+  </section>
   <nav class="project-story__links" aria-label="{escape(text.other)}">
     <a class="project-link" href="{service}">{escape(SERVICES[language][key].heading)}</a>{coast_link}
     <a class="project-link" href="{home}#obras-reales">{escape(text.works)}</a>
