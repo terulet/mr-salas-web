@@ -391,6 +391,8 @@ def service_page(language, key, homepage):
         },
     }
     coverage = f"<p>{escape(text.areas)}</p>"
+    if language in ("es", "ca") and key in ("bathroom", "integral", "construction"):
+        coverage += coverage_nearby(language)
     area_class = "service-page__area"
     if key == "coast":
         area_class += " service-page__area--coast"

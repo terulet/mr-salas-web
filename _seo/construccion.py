@@ -4,7 +4,7 @@ from contenido import Service
 
 CONSTRUCTION = {
     "es": Service(
-        "albanileria-construccion-roses", "Albañilería y construcción", "Albañilería y trabajos de construcción en Roses",
+        "albanileria-construccion-roses", "Albañilería y construcción", "Construcción y albañilería en Roses",
         "En M.R. Salas construimos viviendas de obra nueva en Roses y hacemos trabajos de albañilería, reparación y reforma en casas y pisos.",
         (
             "Reparamos zonas deterioradas de paredes y revestimientos. Si hay fisuras, humedad o revoco suelto, miramos qué está causando el daño antes de definir la reparación.",

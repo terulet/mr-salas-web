@@ -49,8 +49,8 @@ SERVICES = {
         ),
         "bathroom": Service(
             slug="reforma-banos-roses", nav="Reforma de baños",
-            heading="Reforma de baños en Roses",
-            summary="Cambia la bañera por una ducha o renueva todo el baño. Manolo revisa contigo el desagüe, los revestimientos y la distribución antes de definir la obra.",
+            heading="Reformas de baños en Roses",
+            summary="Reformamos baños en Roses, desde cambiar la bañera por una ducha hasta renovar toda la estancia. Manolo revisa contigo la distribución y los acabados.",
             points=(
                 "Comprobamos la altura disponible y el desagüe para decidir cómo colocar el plato de ducha y cómo rematar la entrada.",
                 "Revisamos la impermeabilización y los encuentros con paredes, suelo y mampara, especialmente donde cae el agua.",
@@ -59,6 +59,7 @@ SERVICES = {
             question="¿Tengo que cambiar todos los azulejos si retiro la bañera?",
             answer="A veces basta con rehacer la zona afectada. Revisamos si el revestimiento existente se puede conservar y cómo quedarán la unión y las piezas de remate.",
             image_alt="Baño con doble lavabo en una obra de M.R. Salas",
+            link_label="Reformas de baños en Roses",
         ),
         "facade": Service(
             slug="rehabilitacion-fachadas-girona", nav="Rehabilitación de fachadas",
@@ -90,8 +91,8 @@ SERVICES = {
     "ca": {
         "integral": Service(
             slug="reformes-integrals-roses", nav="Reformes integrals",
-            heading="Reformes integrals a Roses",
-            summary="Reforma el teu pis, casa o segona residència a Roses amb en Manolo Rodríguez. A la visita valorem què conservar, què reparar i què convé canviar.",
+            heading="Reformes a Roses per a cases i pisos",
+            summary="Reformes integrals de cases, pisos i segones residències a Roses. Visitem l’habitatge per valorar la distribució, les instal·lacions i els acabats.",
             points=(
                 "Parlem de com fas servir l’habitatge i de quines estances necessiten una altra distribució, més espai per desar o uns acabats nous.",
                 "Decidim quines instal·lacions es poden aprofitar i quines convé renovar abans de tancar parets i paviments.",
@@ -100,6 +101,7 @@ SERVICES = {
             question="Puc reformar el pis per fases?",
             answer="Ho valorem a la primera visita. Es pot començar per una estança si es pot separar de la resta. Si diferents espais comparteixen instal·lacions o paviment, cal tenir-ho en compte a l’hora d’ordenar els treballs.",
             image_alt="Sala d’estar amb llar de foc, de la galeria d’obres de M.R. Salas",
+            link_label="Reformes a Roses",
         ),
         "kitchen": Service(
             slug="reforma-cuines-roses", nav="Reforma de cuines",
