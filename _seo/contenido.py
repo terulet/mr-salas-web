@@ -35,8 +35,8 @@ SERVICES = {
         ),
         "kitchen": Service(
             slug="reforma-cocinas-roses", nav="Reforma de cocinas",
-            heading="Reforma de cocinas en Roses",
-            summary="Renueva tu cocina con una distribución que te sirva a diario. En la visita con Manolo revisamos el espacio, los acabados y lo que conviene conservar.",
+            heading="Reformas de cocinas en Roses",
+            summary="Reformamos cocinas en Roses. Manolo visita tu vivienda para revisar la distribución, las instalaciones y los acabados antes de planificar la obra.",
             points=(
                 "Tomamos como punto de partida el paso entre encimera, fregadero y zona de cocción, además del espacio para abrir muebles y electrodomésticos.",
                 "Antes de mover el fregadero o abrir la cocina al salón, revisamos tomas, desagüe, ventilación y condiciones del tabique.",
@@ -45,6 +45,7 @@ SERVICES = {
             question="¿Se puede abrir la cocina al salón?",
             answer="Depende del tabique y de las instalaciones que pasen por él. Vemos primero el alcance en la vivienda para saber qué comprobaciones hacen falta.",
             image_alt="Cocina abierta de la galería de trabajos reales de M.R. Salas",
+            link_label="Reformas de cocinas en Roses",
         ),
         "bathroom": Service(
             slug="reforma-banos-roses", nav="Reforma de baños",
