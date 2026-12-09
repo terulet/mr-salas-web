@@ -400,6 +400,17 @@ def service_page(language, key, homepage):
       {coverage_nearby(language)}
     </div>
     {coverage_projects(language, file, keys=("construction", "kitchen", "bathroom"))}"""
+    if language == "es" and key == "integral":
+        coverage += ('<p>Si buscas una reforma en estos pueblos, cuéntanos qué quieres cambiar y cuándo podemos visitar la vivienda. '
+                     'Para una segunda residencia, acordamos contigo cómo organizar la visita y el seguimiento de la obra.</p>')
+    if language == "en" and key == "facade":
+        coverage = ('<div><p>We work from Roses and cover nearby towns including Cadaqués, Empuriabrava, El Port de la Selva and L’Escala. '
+                    'If your property is elsewhere in Girona province, tell us where it is so we can confirm whether we can travel there.</p>'
+                    '<p>For a first assessment of a building façade, send Manolo the town and photographs showing the affected areas. '
+                    'If you are also planning interior work, see our <a href="renovations-costa-brava.html">home renovation service on the Costa Brava</a>.</p></div>')
+    if language == "en" and key == "coast":
+        coverage = coverage.replace('</div>', '<p>Tell us where your home is and what you would like to renovate so we can arrange the first visit. '
+                                    'For exterior work, see our <a href="facade-restoration-girona.html">façade restoration service in Girona</a>.</p></div>', 1)
     content = f"""  <a class="service-page__back" href="{home}#tipos-de-reforma"><span aria-hidden="true">←</span> {text.home}</a>
   <section class="service-page__hero" aria-labelledby="servicio">
     <div class="service-page__lead">
