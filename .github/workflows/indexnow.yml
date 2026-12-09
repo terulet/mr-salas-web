@@ -1,0 +1,50 @@
+name: Avisar a IndexNow
+on:
+  workflow_run:
+    workflows: ["pages build and deployment"]
+    types: [completed]
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  submit:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Avisar a IndexNow de las páginas publicadas
+        env:
+          INDEXNOW_KEY: 920b592734663a597ada1b5ef189dfc2
+        run: |
+          python3 - <<'PYCODE'
+          import json, os, time
+          from urllib.request import Request, urlopen
+          from xml.etree import ElementTree
+
+          host = "mrsalas.es"
+          key = os.environ["INDEXNOW_KEY"]
+          key_url = f"https://{host}/{key}.txt"
+          for attempt in range(12):
+              try:
+                  with urlopen(key_url, timeout=15) as response:
+                      if response.read().decode().strip() == key:
+                          break
+              except OSError:
+                  pass
+              time.sleep(10)
+          else:
+              raise SystemExit("La clave de IndexNow aún no está publicada")
+          with urlopen(f"https://{host}/sitemap.xml", timeout=20) as response:
+              sitemap = ElementTree.fromstring(response.read())
+          urls = [node.text for node in sitemap.findall("{http://www.sitemaps.org/schemas/sitemap/0.9}url/{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
+          if not urls or any(not url.startswith(f"https://{host}/") for url in urls):
+              raise SystemExit("El sitemap no contiene URLs válidas del dominio")
+          payload = json.dumps({"host": host, "key": key, "keyLocation": key_url, "urlList": urls}).encode()
+          request = Request("https://api.indexnow.org/indexnow", data=payload, headers={"Content-Type": "application/json; charset=utf-8"}, method="POST")
+          with urlopen(request, timeout=30) as response:
+              if response.status not in (200, 202):
+                  raise SystemExit(f"IndexNow respondió {response.status}")
+              print(f"IndexNow aceptó {len(urls)} URLs: HTTP {response.status}")
+          PYCODE
