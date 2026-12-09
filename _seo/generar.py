@@ -492,13 +492,12 @@ def project_page(language, key, homepage):
           <figcaption>{escape(story.second_detail)}</figcaption>
         </figure>
       </div>"""
-    actions = f'<a class="action action--main" href="{escape(whatsapp)}">{escape(text.whatsapp)} <span aria-hidden="true">↗</span></a>'
-    coast_link = ""
-    if project.detail_photo:
-        actions = f"""<div class="service-contact">
+    actions = f"""<div class="service-contact">
         <a class="action action--main" href="tel:+{phone}">{escape(text.call)}</a>
         <a class="action service-contact__whatsapp" href="{escape(whatsapp)}">{escape(text.whatsapp)}</a>
       </div>"""
+    coast_link = ""
+    if project.detail_photo:
         coast = relative(service_file(language, "coast"), story.file)
         coast_link = f'\n    <a class="project-link" href="{coast}">{escape(SERVICES[language]["coast"].heading)}</a>'
     content = f"""  <a class="service-page__back" href="{home}#obras-reales"><span aria-hidden="true">←</span> {escape(text.works)}</a>
@@ -530,7 +529,7 @@ def project_page(language, key, homepage):
     return page_frame(
         language, homepage, PROJECT_FILES[key], home, heading=case.title, description=case.result,
         photo=project.original, image_alt=case.image_alt, schema=schema, content=content,
-        with_call=bool(project.detail_photo), meta_description=case.meta_description,
+        with_call=True, meta_description=case.meta_description,
     )
 
 
