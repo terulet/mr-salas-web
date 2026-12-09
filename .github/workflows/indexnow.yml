@@ -1,8 +1,6 @@
 name: Avisar a IndexNow
 on:
-  workflow_run:
-    workflows: ["pages build and deployment"]
-    types: [completed]
+  push:
     branches: [master]
   workflow_dispatch:
 
@@ -11,11 +9,13 @@ permissions:
 
 jobs:
   submit:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - name: Avisar a IndexNow de las páginas publicadas
         env:
+          GH_TOKEN: ${{ github.token }}
+          DEPLOY_SHA: ${{ github.sha }}
+          REPOSITORY: ${{ github.repository }}
           INDEXNOW_KEY: 920b592734663a597ada1b5ef189dfc2
         run: |
           python3 - <<'PYCODE'
@@ -24,6 +24,25 @@ jobs:
           from xml.etree import ElementTree
 
           host = "mrsalas.es"
+          token = os.environ["GH_TOKEN"]
+          repo = os.environ["REPOSITORY"]
+          sha = os.environ["DEPLOY_SHA"]
+          api = f"https://api.github.com/repos/{repo}/deployments?sha={sha}&environment=github-pages"
+          def github_json(url):
+              request = Request(url, headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"})
+              with urlopen(request, timeout=20) as response:
+                  return json.load(response)
+          for attempt in range(60):
+              deployments = github_json(api)
+              if deployments:
+                  statuses = github_json(deployments[0]["statuses_url"])
+                  if statuses and statuses[0]["state"] == "success":
+                      break
+                  if statuses and statuses[0]["state"] in ("error", "failure", "inactive"):
+                      raise SystemExit("El despliegue no terminó correctamente")
+              time.sleep(10)
+          else:
+              raise SystemExit("No se confirmó el despliegue de esta versión")
           key = os.environ["INDEXNOW_KEY"]
           key_url = f"https://{host}/{key}.txt"
           for attempt in range(12):
