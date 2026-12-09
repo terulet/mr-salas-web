@@ -3,14 +3,15 @@
 from contenido import Service
 
 
-NEARBY = ("Roses", "Empuriabrava", "Castelló d’Empúries", "Palau-saverdera", "Vilajuïga")
+NEARBY = ("Roses", "El Port de la Selva", "Cadaqués", "Empuriabrava", "Castelló d’Empúries",
+          "Palau-saverdera", "Vilajuïga", "Sant Pere Pescador", "L’Armentera", "L’Escala")
 NEARBY_LABEL = {
-    "es": "También trabajamos habitualmente en",
-    "ca": "També treballem habitualment a",
-    "fr": "Nous intervenons aussi régulièrement à",
-    "en": "We also regularly work in",
-    "de": "Wir arbeiten auch regelmäßig in",
-    "nl": "We werken ook regelmatig in",
+    "es": "También trabajamos en",
+    "ca": "També treballem a",
+    "fr": "Nous intervenons aussi à",
+    "en": "We also work in",
+    "de": "Wir arbeiten auch in",
+    "nl": "We werken ook in",
 }
 
 

@@ -380,7 +380,7 @@ def service_page(language, key, homepage):
         "url": DOMAIN + file,
         "image": DOMAIN + photo,
         "areaServed": ([{"@type": "Place", "name": place} for place in
-                        ("Costa Brava", *NEARBY, "L’Escala", "El Port de la Selva", "Begur")]
+                        ("Costa Brava", *NEARBY, "Begur")]
                        if key == "coast" else {"@type": "AdministrativeArea", "name": "Provincia de Girona"}),
         "provider": {
             "@type": "HomeAndConstructionBusiness",
