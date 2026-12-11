@@ -658,6 +658,7 @@ BATHROOM_PROJECT = {
             "Para organizar un baño con dos lavabos, Manolo puede revisar en la primera visita cuánto paso queda libre y cómo encajan la ducha y los muebles.",
             "Baño con dos lavabos separados, espejos redondos y ducha con mampara al fondo",
             "El baño terminado, visto desde la entrada.",
+            meta_description="Baño reformado en Roses con dos lavabos, muebles de madera y espejos redondos. Una mampara de vidrio deja entrar la luz natural a la ducha.",
         ),
         ProjectStory(
             "proyectos/bano-dos-lavabos-en-roses.html", "Ver la obra", "Ampliar foto", "Detalles del baño",

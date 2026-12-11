@@ -491,16 +491,18 @@ def project_page(language, key, homepage):
       </div>"""
     else:
         first_crop, second_crop = project.crops
+        first_alt = escape(story.first_detail) if language == "es" else ""
+        second_alt = escape(story.second_detail) if language == "es" else ""
         details = f"""      <div class="project-story__views">
         <figure>
           <div class="project-story__crop project-story__crop--{first_crop}">
-            <img src="{original}" alt="" width="{project.width}" height="{project.height}" loading="lazy" decoding="async">
+            <img src="{original}" alt="{first_alt}" width="{project.width}" height="{project.height}" loading="lazy" decoding="async">
           </div>
           <figcaption>{escape(story.first_detail)}</figcaption>
         </figure>
         <figure>
           <div class="project-story__crop project-story__crop--{second_crop}">
-            <img src="{original}" alt="" width="{project.width}" height="{project.height}" loading="lazy" decoding="async">
+            <img src="{original}" alt="{second_alt}" width="{project.width}" height="{project.height}" loading="lazy" decoding="async">
           </div>
           <figcaption>{escape(story.second_detail)}</figcaption>
         </figure>
@@ -587,8 +589,10 @@ def coverage_projects(language, source, keys=("kitchen", "bathroom")):
         case, story = project.translations[language]
         href = relative(story.file, source)
         thumbnail = relative(project.thumbnail, source)
+        alt = escape(case.image_alt) if language == "es" else ""
+        hidden = ' aria-hidden="true"' if alt else ""
         links.append(
-            f'<li><a href="{href}"><img src="{thumbnail}" width="80" height="60" alt="" '
+            f'<li><a href="{href}"><img src="{thumbnail}" width="80" height="60" alt="{alt}"{hidden} '
             f'loading="lazy" decoding="async"><span>{escape(case.title)}</span>'
             '<span aria-hidden="true">↗</span></a></li>'
         )
