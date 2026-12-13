@@ -696,6 +696,11 @@ def main():
         if path.suffix == ".html" and '<script src="/clics-contacto.js?v=1" defer></script>' not in content:
             outputs[path] = content.replace("</body>", "\n" + '<script src="/clics-contacto.js?v=1" defer></script>' + "\n</body>", 1)
 
+    analytics = '<link rel="stylesheet" href="/visitas-analytics.css">\n<script src="/visitas-config.js" defer></script>\n<script src="/visitas-analytics.js" defer></script>\n'
+    for path, content in outputs.items():
+        if path.suffix == ".html" and "/visitas-config.js" not in content:
+            outputs[path] = content.replace("</head>", analytics + "</head>", 1)
+
     for path, content in outputs.items():
         path.parent.mkdir(parents=True, exist_ok=True)
         previous = path.read_text(encoding="utf-8") if path.is_file() else None
