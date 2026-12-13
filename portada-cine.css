@@ -85,6 +85,7 @@
   margin: 16px 0 17px;
 }
 .salas-hero-root h1 span { display: block; }
+.salas-hero-root h1.salas-title--localized { font-size: clamp(32px, 6.1cqw, 82px); line-height: 1.02; }
 .salas-hero-root .salas-motto { font-size: clamp(19px, 2.35cqw, 30px); font-weight: 500; }
 .salas-hero-root .salas-actions { display: flex; flex-wrap: wrap; gap: 10px 19px; margin-top: 25px; }
 .salas-hero-root .salas-action {
