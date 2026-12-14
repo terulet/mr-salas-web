@@ -55,6 +55,16 @@
 <link rel="stylesheet" href="/visitas-analytics.css">
 <script src="/visitas-config.js" defer></script>
 <script src="/visitas-analytics.js" defer></script>
+<style>
+.kitchen-inspiration { margin-block: 0 2.5rem; }
+.kitchen-inspiration h2 { font-size: clamp(1.65rem, 3vw, 2.25rem); }
+.kitchen-inspiration > p { margin: .4rem 0 1rem; }
+.kitchen-inspiration__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 2rem); }
+.kitchen-inspiration figure { margin: 0; }
+.kitchen-inspiration img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: .65rem; }
+.kitchen-inspiration figcaption { margin-top: .4rem; }
+@media (max-width: 44rem) { .kitchen-inspiration__grid { grid-template-columns: 1fr; } }
+</style>
 </head>
 <body class="service-page">
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -95,9 +105,23 @@
       </div>
     </div>
     <figure>
-      <img src="../images/obras-reales/10-mini.webp" width="700" height="525" alt="Cocina abierta de la galería de trabajos reales de M.R. Salas" fetchpriority="high">
-      <figcaption>La cocina terminada, con la península hacia el salón. <a class="project-link" href="../proyectos/cocina-abierta-en-roses.html">Ver la obra</a></figcaption>
+      <img src="../images/servicios/cocina-roble-azul-petroleo-1200.webp" srcset="../images/servicios/cocina-roble-azul-petroleo-720.webp 720w, ../images/servicios/cocina-roble-azul-petroleo-1200.webp 1200w" sizes="(max-width: 44rem) calc(100vw - 32px), (max-width: 72rem) 46vw, 540px" width="1200" height="900" alt="Cocina semiabierta de roble y azul petróleo con península" fetchpriority="high">
+      <figcaption>Inspiración generada con IA. <a class="project-link" href="../proyectos/cocina-abierta-en-roses.html">Ver una cocina reformada por M.R. Salas</a></figcaption>
     </figure>
+  </section>
+  <section class="kitchen-inspiration" aria-labelledby="inspiracion-cocinas">
+    <h2 id="inspiracion-cocinas">Ideas para tu cocina</h2>
+    <p>Imágenes de inspiración generadas con IA; no muestran obras ejecutadas.</p>
+    <div class="kitchen-inspiration__grid">
+      <figure>
+        <img src="../images/servicios/cocina-arena-terrazo-1200.webp" srcset="../images/servicios/cocina-arena-terrazo-720.webp 720w, ../images/servicios/cocina-arena-terrazo-1200.webp 1200w" sizes="(max-width: 44rem) calc(100vw - 32px), (max-width: 72rem) 46vw, 540px" width="1200" height="900" alt="Cocina en U con muebles en tono arena, terrazo y grifo negro" loading="lazy" decoding="async">
+        <figcaption>Arena y terrazo</figcaption>
+      </figure>
+      <figure>
+        <img src="../images/servicios/cocina-blanco-acero-1200.webp" srcset="../images/servicios/cocina-blanco-acero-720.webp 720w, ../images/servicios/cocina-blanco-acero-1200.webp 1200w" sizes="(max-width: 44rem) calc(100vw - 32px), (max-width: 72rem) 46vw, 540px" width="1200" height="900" alt="Cocina lineal con muebles blancos y encimera continua de acero" loading="lazy" decoding="async">
+        <figcaption>Blanco y acero</figcaption>
+      </figure>
+    </div>
   </section>
   <section class="service-page__scope" aria-labelledby="revision">
     <h2 id="revision">Qué revisamos en la primera visita</h2>
