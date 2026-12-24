@@ -602,7 +602,7 @@ KITCHEN_PROJECT = {
         ProjectStory(
             "fr/realisations/cuisine-ouverte-a-roses.html", "Voir la réalisation", "Agrandir la photo", "Détails de la cuisine",
             "Le plan de travail rouge et les meubles blancs", "Le retour du plan de travail et le passage vers le salon", "J’aimerais un projet similaire",
-            "Bonjour Manolo. J’ai vu votre cuisine ouverte à Roses et je souhaite discuter d’une rénovation similaire. Mon logement se trouve à ",
+            "Bonjour Manolo. Je vous écris depuis votre site. J’ai vu votre cuisine ouverte à Roses et je souhaite discuter d’une rénovation similaire. Mon logement se trouve à ",
         ),
     ),
     "en": (
@@ -691,7 +691,7 @@ BATHROOM_PROJECT = {
         ProjectStory(
             "fr/realisations/salle-de-bains-deux-vasques-a-roses.html", "Voir la réalisation", "Agrandir la photo", "Détails de la salle de bains",
             "Meuble vasque en bois et miroir rond", "Douche vitrée éclairée par la fenêtre", "J’aimerais un projet similaire",
-            "Bonjour Manolo. J’ai vu votre salle de bains à deux vasques à Roses et je souhaite discuter d’une rénovation similaire. Mon logement se trouve à ",
+            "Bonjour Manolo. Je vous écris depuis votre site. J’ai vu votre salle de bains à deux vasques à Roses et je souhaite discuter d’une rénovation similaire. Mon logement se trouve à ",
         ),
     ),
     "en": (
@@ -875,7 +875,7 @@ SECOND_HOME_GUIDES = {
             ("Acuerda cómo seguir la obra", "Si vas a estar fuera, habla con Manolo antes de empezar sobre cuándo revisaréis el avance, cómo resolveréis dudas y quién dará el visto bueno a los cambios."),
         ),
         cta="Consultar por mi segunda residencia",
-        message="Hola, Manolo. Vivo fuera y quiero consultar una reforma de mi segunda residencia. El municipio es ",
+        message="Hola, Manolo. Te escribo desde tu web. Vivo fuera y quiero consultar una reforma de mi segunda residencia. El municipio es ",
     ),
     "ca": SecondHomeGuide(
         title="Com reformar una segona residència a Roses si vius fora?",
@@ -886,7 +886,7 @@ SECOND_HOME_GUIDES = {
             ("Acorda com seguir l’obra", "Si seràs fora, parla amb en Manolo abans de començar sobre quan revisareu l’avanç, com resoldreu els dubtes i qui donarà el vistiplau als canvis."),
         ),
         cta="Consulta per la meva segona residència",
-        message="Hola, Manolo. Visc fora i voldria fer-te una consulta sobre la reforma de la meva segona residència. El municipi és ",
+        message="Hola, Manolo. T’escric des del teu web. Visc fora i voldria fer-te una consulta sobre la reforma de la meva segona residència. El municipi és ",
     ),
     "fr": SecondHomeGuide(
         title="Comment rénover une résidence secondaire à Roses quand on vit loin ?",
@@ -897,7 +897,7 @@ SECOND_HOME_GUIDES = {
             ("Convenir du suivi des travaux", "Si vous êtes absent, voyez avec Manolo avant le démarrage quand faire le point, comment lui poser vos questions et qui devra valider les éventuelles modifications."),
         ),
         cta="Parler de ma résidence secondaire",
-        message="Bonjour Manolo. Je vis loin de Roses et j’aimerais vous parler de la rénovation de ma résidence secondaire. Le logement se trouve à ",
+        message="Bonjour Manolo. Je vous écris depuis votre site. Je vis loin de Roses et j’aimerais vous parler de la rénovation de ma résidence secondaire. Le logement se trouve à ",
     ),
     "en": SecondHomeGuide(
         title="How can you renovate a second home in Roses when you live elsewhere?",
@@ -908,7 +908,7 @@ SECOND_HOME_GUIDES = {
             ("Agree how to follow the work", "If you will be away, talk to Manolo before work starts about when to check progress, how to raise questions and who will approve changes."),
         ),
         cta="Ask about my second home",
-        message="Hi Manolo. I live elsewhere and would like to ask about renovating my second home. The property is in ",
+        message="Hi Manolo. I’m writing from your website. I live elsewhere and would like to ask about renovating my second home. The property is in ",
     ),
     "de": SecondHomeGuide(
         title="Wie lässt sich ein Zweitwohnsitz in Roses aus der Ferne renovieren?",
@@ -919,7 +919,7 @@ SECOND_HOME_GUIDES = {
             ("Die Abstimmung während der Arbeiten klären", "Wenn Sie nicht vor Ort sind, besprechen Sie vor Beginn mit Manolo, wann Sie den Fortschritt besprechen, wie Sie Rückfragen klären und wer Änderungen freigibt."),
         ),
         cta="Für meinen Zweitwohnsitz anfragen",
-        message="Hallo Manolo, ich wohne weiter weg und möchte mich zur Renovierung meines Zweitwohnsitzes beraten lassen. Die Immobilie befindet sich in ",
+        message="Hallo Manolo, ich schreibe über Ihre Website. Ich wohne weiter weg und möchte mich zur Renovierung meines Zweitwohnsitzes beraten lassen. Die Immobilie befindet sich in ",
     ),
     "nl": SecondHomeGuide(
         title="Hoe renoveer je een tweede huis in Roses als je ergens anders woont?",
@@ -930,7 +930,7 @@ SECOND_HOME_GUIDES = {
             ("Spreek af hoe je de verbouwing volgt", "Als je afwezig bent, bespreek dan vooraf met Manolo wanneer jullie de voortgang doornemen, hoe je vragen stelt en wie wijzigingen goedkeurt."),
         ),
         cta="Vraag naar mijn tweede woning",
-        message="Hallo Manolo, ik woon verder weg en wil graag over de renovatie van mijn tweede woning overleggen. De woning staat in ",
+        message="Hallo Manolo, ik schrijf via je website. Ik woon verder weg en wil graag over de renovatie van mijn tweede woning overleggen. De woning staat in ",
     ),
 }
 

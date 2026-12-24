@@ -280,46 +280,46 @@
 
   const localized = {
     es: {
-      greeting: "Hola Manolo. ",
+      greeting: "Hola Manolo. Te escribo desde tu web. ",
       about: "Quería consultarte sobre ",
       at: " en ",
       coverage: place => `¿Trabajáis en ${place}?`,
       unspecified: "Quería confirmar si trabajáis en mi municipio."
     },
     ca: {
-      greeting: "Hola, Manolo. ",
+      greeting: "Hola, Manolo. T’escric des del teu web. ",
       about: "Voldria fer-te una consulta sobre ",
       at: " a ",
       coverage: place => `Treballeu a ${place}?`,
       unspecified: "Voldria confirmar si treballeu al meu municipi."
     },
     fr: {
-      greeting: "Bonjour Manolo, ",
-      about: "j’aimerais vous parler ",
+      greeting: "Bonjour Manolo, je vous écris depuis votre site. ",
+      about: "J’aimerais vous parler ",
       at: " à ",
-      coverage: place => `intervenez-vous à ${place} ?`,
-      unspecified: "j’aimerais savoir si vous intervenez dans ma commune."
+      coverage: place => `Intervenez-vous à ${place} ?`,
+      unspecified: "J’aimerais savoir si vous intervenez dans ma commune."
     },
     en: {
-      greeting: "Hi Manolo, ",
+      greeting: "Hi Manolo, I’m writing from your website. ",
       about: "I’d like to ask about ",
       at: " in ",
-      coverage: place => `do you take on jobs in ${place}?`,
+      coverage: place => `Do you take on jobs in ${place}?`,
       unspecified: "I’d like to check if you work in my area."
     },
     de: {
-      greeting: "Hallo Manolo, ",
-      about: "ich hätte eine Frage ",
+      greeting: "Hallo Manolo, ich schreibe über Ihre Website. ",
+      about: "Ich hätte eine Frage ",
       at: " in ",
-      coverage: place => `übernehmen Sie auch Arbeiten in ${place}?`,
-      unspecified: "ich würde gern wissen, ob Sie auch in meiner Gemeinde arbeiten."
+      coverage: place => `Übernehmen Sie auch Arbeiten in ${place}?`,
+      unspecified: "Ich würde gern wissen, ob Sie auch in meiner Gemeinde arbeiten."
     },
     nl: {
-      greeting: "Hallo Manolo, ",
-      about: "ik heb een vraag over ",
+      greeting: "Hallo Manolo, ik schrijf via uw website. ",
+      about: "Ik heb een vraag over ",
       at: " in ",
-      coverage: place => `werkt u ook in ${place}?`,
-      unspecified: "ik wil graag weten of u ook in mijn gemeente werkt."
+      coverage: place => `Werkt u ook in ${place}?`,
+      unspecified: "Ik wil graag weten of u ook in mijn gemeente werkt."
     }
   };
   const messages = localized[document.documentElement.lang] ?? localized.es;

@@ -73,7 +73,7 @@ LABELS = {
         areas="Trabajamos desde Roses. Si tu vivienda está en otro municipio de la provincia de Girona, indica dónde está para confirmar el desplazamiento.",
         other="Otras reformas", photo="Foto de la galería de obras reales",
         whatsapp="Consultar por WhatsApp", call="Llamar a Manolo",
-        message="Hola, Manolo. Me interesa el servicio de {service}. La vivienda está en ",
+        message="Hola, Manolo. Te escribo desde tu web. Me interesa el servicio de {service}. La vivienda está en ",
     ),
     "ca": Labels(
         home="Inici", language="Idioma", skip="Ves al contingut",
@@ -82,7 +82,7 @@ LABELS = {
         areas="Treballem des de Roses. Si l’habitatge és en un altre municipi de la província de Girona, digues-nos on és per confirmar el desplaçament.",
         other="Altres reformes", photo="Foto de la galeria d’obres reals",
         whatsapp="Consulta per WhatsApp", call="Truca a en Manolo",
-        message="Hola, Manolo. M’interessa el servei de {service}. L’habitatge és a ",
+        message="Hola, Manolo. T’escric des del teu web. M’interessa el servei de {service}. L’habitatge és a ",
     ),
     "fr": Labels(
         home="Accueil", language="Langue", skip="Aller au contenu",
@@ -91,7 +91,7 @@ LABELS = {
         areas="Nous travaillons depuis Roses. Si votre logement se trouve dans une autre commune de la province de Gérone, indiquez-la pour confirmer le déplacement.",
         other="Autres travaux de rénovation", photo="Photo issue de notre galerie de réalisations",
         whatsapp="Écrire sur WhatsApp", call="Appeler Manolo",
-        message="Bonjour Manolo. Je m’intéresse à votre service de {service}. Le logement se trouve à ",
+        message="Bonjour Manolo. Je vous écris depuis votre site. Je m’intéresse à votre service de {service}. Le logement se trouve à ",
     ),
     "en": Labels(
         home="Home", language="Language", skip="Skip to content",
@@ -100,7 +100,7 @@ LABELS = {
         areas="We work from Roses. If your property is in another town in Girona province, tell us where it is so we can confirm whether we can travel there.",
         other="Other renovation services", photo="Photo from our completed projects",
         whatsapp="Ask on WhatsApp", call="Call Manolo",
-        message="Hi Manolo. I’d like to ask about {service}. The property is in ",
+        message="Hi Manolo. I’m writing from your website. I’d like to ask about {service}. The property is in ",
     ),
     "de": Labels(
         home="Start", language="Sprache", skip="Zum Inhalt springen",
@@ -109,7 +109,7 @@ LABELS = {
         areas="Wir arbeiten von Roses aus. Liegt Ihre Immobilie in einem anderen Ort in der Provinz Girona? Nennen Sie uns den Ort, damit wir die Anfahrt klären können.",
         other="Weitere Renovierungsleistungen", photo="Foto aus unserer Projektgalerie",
         whatsapp="Per WhatsApp anfragen", call="Manolo anrufen",
-        message="Hallo Manolo, ich interessiere mich für {service}. Die Immobilie befindet sich in ",
+        message="Hallo Manolo, ich schreibe über Ihre Website. Ich interessiere mich für {service}. Die Immobilie befindet sich in ",
     ),
     "nl": Labels(
         home="Home", language="Taal", skip="Naar de inhoud",
@@ -118,7 +118,7 @@ LABELS = {
         areas="Wij werken vanuit Roses. Staat je woning ergens anders in de provincie Girona? Geef de plaats door, dan bevestigen we of we langs kunnen komen.",
         other="Andere renovatiediensten", photo="Foto uit onze projectgalerij",
         whatsapp="Vraag het via WhatsApp", call="Bel Manolo",
-        message="Hallo Manolo, ik wil graag meer weten over {service}. De woning staat in ",
+        message="Hallo Manolo, ik schrijf via je website. Ik wil graag meer weten over {service}. De woning staat in ",
     ),
 }
 
