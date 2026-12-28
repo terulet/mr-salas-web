@@ -28,7 +28,7 @@ privacidad.html   política de privacidad
 cookies.html      política de cookies (la web no instala cookies)
 images/retrato-mediterraneo.webp  retrato de portada y recorte en la sección de Manolo
 images/manolo-real.webp          foto original usada al compartir la web
-images/reformas/                 comparativas ilustrativas y detalle de fachada
+images/reformas/                 comparativas y detalle de fachada
 robots.txt
 sitemap.xml
 ```
@@ -45,7 +45,7 @@ y abrir http://localhost:8771
 - El contacto ofrece una llamada directa y un mensaje de WhatsApp preparado con el tipo de trabajo y, si se indica, el municipio. El visitante puede editar el mensaje y añadir fotos en WhatsApp.
 
 ## Pendiente (ya está publicada, falta completar)
-1. **Retrato y recorrido.** La portada usa la composición mediterránea elegida a partir de la foto que aportó Manolo. Las comparativas de «Reformas» y el detalle interactivo de fachada son ilustrativos. Cuando se disponga de fotos autorizadas de una obra real, se pueden incorporar como caso documentado.
+1. **Retrato y recorrido.** La portada usa la composición mediterránea elegida a partir de la foto que aportó Manolo. Cuando se disponga de fotos autorizadas de una obra real, se pueden incorporar como caso documentado.
 2. **Textos a confirmar con Manolo** (redactados como propuesta, no son datos verificados):
    - «Empecé a mediados de los setenta» y «+50 años de oficio» (sale de la web de los hijos: 1975).
    - «0 € por venir a verlo» / presupuesto sin compromiso.
