@@ -5,6 +5,8 @@
   const eras = document.getElementById("salas-cine-eras");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 
+  if (!entry) { eras.hidden = false; return; }
+
   entry.addEventListener("click", event => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     if (!eras.hidden) return;
